@@ -226,7 +226,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <p>A starter kit for your first weeks at GiveWell: how to work well with the team, where things live, and the facts I had to ask about. Pick a page to start.</p>
     </div>
     <div class="doors">
-      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>Norms for success</b><small>28 working habits, by topic, that make you easy to work with from week one.</small><i>Read the norms</i></button>
+      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>Norms for success</b><small>31 working habits, by topic, that make you easy to work with from week one.</small><i>Read the norms</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
       <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Six small things to do in your first month, as a checklist you can tick.</small><i>Open the checklist</i></button>
@@ -250,7 +250,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <ul>
         <li>Every norm is numbered, so you can react by number ("yes to 1 and 4, 3 needs a call").</li>
         <li>The reason matters more than the rule. If a norm doesn't serve its reason in a given case, use judgment.</li>
-        <li>Start with the first seven, on Slack and messaging. Norms 8 to 28 are extra suggestions.</li>
+        <li>Start with the first seven, on Slack and messaging. Norms 8 to 31 are extra suggestions.</li>
       </ul>
       <p class="toc" id="toc"></p>
       <div id="doc"></div>
@@ -385,9 +385,13 @@ var NORMS=[
  {n:25,c:"Being new",t:"Ask \"why?\" early and often, in public channels.",w:"Your fresh eyes are useful for a short window. Keep a running list of what confused you: it is the best input to the next version of this guide."},
  {n:26,c:"Being new",t:"Learn how your manager likes to work, and tell them how you do.",w:"Ask whether they have a \"working with me\" doc. If not, cover it in an early 1:1: how they like asks, how fast they expect replies, how they give feedback."},
  {n:27,c:"Being new",t:"Share work early and rough.",w:"A half-finished outline on day two gets better direction than a polished draft on day ten."},
- {n:28,c:"Being new",t:"Check names, numbers and dates before you send.",w:"Small errors in a shared tracker or message spread to everyone who reads it."}
+ {n:28,c:"Being new",t:"Check names, numbers and dates before you send.",w:"Small errors in a shared tracker or message spread to everyone who reads it."},
+
+ {n:29,c:"Workload and ownership",t:"Own your workload, including what doesn't get done.",w:"GiveWell gives people a lot of ownership over their own workload. If your priorities look wrong, or you're taking on more than you can do well, raise it yourself rather than waiting for your manager to notice. Malaria leadership has said they'd like to see more of this."},
+ {n:30,c:"Workload and ownership",t:"When you take on something new, name the trade-off.",w:"Say how long it will take and what it pushes out. Your manager can then make the call with the real cost in front of them.",ex:[["do","Yes, I can take task B. I think it will take 5 more hours and mean that we don't do task C this week."],["dont","Sure, I'll fit it in."]]},
+ {n:31,c:"Workload and ownership",t:"If you're overloaded, bring a proposal for what to drop.",w:"\"I'm swamped\" is hard to act on. A short list of what you'd push, do more slowly or hand off is easy to say yes or no to.",ex:[["do","I'm over capacity this week. I'd move the X memo to next Friday and reply more slowly on Y. Does that work?"]]}
 ];
-var CATS=["Asks and decisions","Slack habits","Docs","Meetings","Being new"];
+var CATS=["Asks and decisions","Slack habits","Docs","Meetings","Being new","Workload and ownership"];
 
 var TILES=[
  {e:"📘",t:"GiveWell Handbook",s:"The front door for policies, people and processes",u:L.handbook},
