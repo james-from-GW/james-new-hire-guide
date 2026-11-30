@@ -229,7 +229,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>Norms for success</b><small>30 working habits, by topic, that make you easy to work with from week one.</small><i>Read the norms</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
-      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Six small things to do in your first month, as a checklist you can tick.</small><i>Open the checklist</i></button>
+      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Nine small things to do in your first month, as a checklist you can tick.</small><i>Open the checklist</i></button>
     </div>
     <section class="card">
       <h2>Quick list: where to find things</h2>
@@ -300,7 +300,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
   <div class="view" id="v-first30" hidden>
     <div class="page-h">
       <h1>First 30 days</h1>
-      <p>Six small things that pay off for the rest of your time here. Ticks are saved in this browser only.</p>
+      <p>Nine small things that pay off for the rest of your time here. Ticks are saved in this browser only.</p>
     </div>
     <section class="card">
       <h2>Your checklist <span class="count" id="c-todo"></span></h2>
@@ -441,10 +441,10 @@ var SITES=[
  {k:["Lattice",L.lattice],w:"all",v:["An older org chart. Use the ",["GiveWell Live Org Chart",L.org]," for the current one"]}
 ];
 var STATS=[
- {big:"6th + 21st",t:"Pay dates",s:"Twice a month"},
+ {big:"~6th + 25th",t:"Pay dates",s:"Twice a month. Roughly: dates can shift around weekends"},
  {big:"31 days",t:"Holidays plus vacation",s:"Per year, combined: 11 holidays and 20 vacation days"},
  {big:"10 days",t:"Sick leave",s:"Separate from vacation. Resets each January 1"},
- {big:"July 4 week",t:"Summer break",s:"GiveWell is closed. Extra paid time off"},
+ {big:"July 4 week",t:"Summer break",s:"The whole company takes the week off. Extra paid time off"},
  {big:"16 weeks",t:"Paid parental leave",s:"For new parents of all types"},
  {big:"Before 7, after 8",t:"Rides for odd hours",s:"A cab or rideshare is covered for a work reason"}
 ];
@@ -453,7 +453,7 @@ var KNOW=[
  {k:"Recording time off",v:["Enter it in ",["Paylocity",L.paylocity]," before payroll runs, or it has to be fixed by hand (",["how-to",L.pto],"). See the ",["Time Off Policy",L.timeoff]]},
  {k:"Money you can spend",v:["Wellness stipend, professional development allowance, phone and internet reimbursement, workstation and coworking budgets. Amounts are in the ",["Expense Policy",L.expense]]},
  {k:"Working late or early",v:["A cab or rideshare is covered before 7:00 or after 8:00 PM for a work reason. Ask your manager first if it will be more than once a month"]},
- {k:"Meals",v:["Covered when traveling, with external partners, and at team events on your manager's budget. Dinner when working late is not listed in the policy"]},
+ {k:"Meals",v:["Covered when traveling, with external partners, and at team events on your manager's budget. When traveling, the ",["Expense Policy",L.expense]," suggests up to about $90 a day including tax and tip (roughly $25 breakfast, $25 lunch, $40 dinner). Dinner when working late is not listed in the policy"]},
  {k:"Benefits enrollment",v:["Open enrollment runs in November for coverage starting December 1, in Employee Navigator"]}
 ];
 var TODO=[
@@ -461,8 +461,11 @@ var TODO=[
  "Find out which channels your team uses for what, and where decisions get recorded",
  "Set your Slack profile with your time zone and working hours",
  "Learn where your team tracks tasks, and put your own there from day one",
- "Start a \"things that confused me\" list and share it with your manager at week four",
- "Try norms 1 to 7 on your first ten channel posts"
+ "Keep a \"things I'm confused about\" list on your 1:1 agenda with your manager, and ask for a sitrep or a 1:1 on topics you're not familiar with",
+ "Try norms 1 to 7 on your first ten channel posts",
+ "Set up a Claude second brain. Claude Code might be new to you, but you can use it the way you'd use chat, with much more powerful memory across all your tasks",
+ "Download Wispr Flow and dictate most of your messages. It's much faster than typing",
+ "Ask your manager for feedback every week for your first two months. It can be one question: is there anything I'm doing that's annoyed you recently, or anything I did that you liked?"
 ];
 
 /* helpers */
