@@ -226,7 +226,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <p>A starter kit for your first weeks at GiveWell: how to work well with the team, where things live, and the facts I had to ask about. Pick a page to start.</p>
     </div>
     <div class="doors">
-      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>Norms for success</b><small>31 working habits, by topic, that make you easy to work with from week one.</small><i>Read the norms</i></button>
+      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>Norms for success</b><small>30 working habits, by topic, that make you easy to work with from week one.</small><i>Read the norms</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
       <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Six small things to do in your first month, as a checklist you can tick.</small><i>Open the checklist</i></button>
@@ -250,7 +250,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <ul>
         <li>Every norm is numbered, so you can react by number ("yes to 1 and 4, 3 needs a call").</li>
         <li>The reason matters more than the rule. If a norm doesn't serve its reason in a given case, use judgment.</li>
-        <li>Start with the first seven, on Slack and messaging. Norms 8 to 31 are extra suggestions.</li>
+        <li>Start with the first seven, on Slack and messaging. Norms 8 to 30 are extra suggestions.</li>
       </ul>
       <p class="toc" id="toc"></p>
       <div id="doc"></div>
@@ -369,7 +369,7 @@ var NORMS=[
  {n:13,c:"Asks and decisions",t:"Say what a claim rests on.",w:"This matters more at GiveWell than at most places. An honest gap beats a plausible guess.",ex:[["do","The grantee says now is the moment"],["dont","Now is the moment"]]},
  {n:14,c:"Asks and decisions",t:"Flag a slip the moment you see it coming.",w:"Say the date is at risk, give the new date, and say what else moves. A late warning costs more than the slip."},
 
- {n:15,c:"Slack habits",t:"Close the loop.",w:"React or reply so the sender knows you saw it. Say when it is done. If you will not get to it, say that too."},
+ {n:15,c:"Slack habits",t:"Close the loop, even before you have the answer.",w:"React or reply so the sender knows you saw it. I was used to coming back only once I had an answer, but it's better to say you've seen it and are looking into it than to leave the thread open until you're done. Say when it is done. If you will not get to it, say that too.",ex:[["do","Seen, I'm looking into this and will come back by Thursday."]]},
  {n:16,c:"Slack habits",t:"Default to a channel over a DM.",w:"Others can learn from the answer, and the next new hire can search for it. Keep DMs for sensitive or personal matters."},
  {n:17,c:"Slack habits",t:"Write times with a time zone, and add the reader's zone.",w:"GiveWell works across Pacific, Eastern and UK/Europe.",ex:[["do","10 AM PT / 1 PM ET / 6 PM UK"]]},
  {n:18,c:"Slack habits",t:"Don't expect or imply an off-hours reply.",w:"Use scheduled send for messages written late. If something is urgent, say so in the first words and say how to reach you."},
@@ -377,19 +377,18 @@ var NORMS=[
 
  {n:20,c:"Docs",t:"Start every doc with the bottom line, the owner, the date and the status.",w:"A reader should know in ten seconds what the doc concludes and whether it is still live."},
  {n:21,c:"Docs",t:"Check sharing settings before you link a doc.",w:"A link the reader cannot open costs a round trip."},
- {n:22,c:"Docs",t:"Comment with a named person and a specific question, and suggest edits in suggestion mode.",w:"Resolve comments once handled so open comments mean open issues."},
+ {n:22,c:"Docs",t:"Comment with a named person and a specific question, and suggest edits in suggestion mode.",w:"Tag the person with their email in the comment so they get notified (and can be assigned it). Resolve comments once handled so open comments mean open issues.",ex:[["do","@firstname.lastname@givewell.org, can you confirm the Dec 12 date in this paragraph?"]]},
 
- {n:23,c:"Meetings",t:"Send the agenda and any preread a day ahead, and link them in the invite.",w:"If people have read it, skip the voiceover and go straight to discussion."},
+ {n:23,c:"Meetings",t:"Send the agenda and any preread a day ahead, and link them in the calendar invite.",w:"Put the agenda link in the invite description, and check that everyone invited can open the Google Doc. If people have read it, skip the voiceover and go straight to discussion. A good practice is to spend the first 5 to 10 minutes reading written updates together, so everyone starts on the same page."},
  {n:24,c:"Meetings",t:"End every meeting with decisions, owners and dates, and post them within a day.",w:"Post in the relevant thread or channel so people who were not in the room can see them."},
 
- {n:25,c:"Being new",t:"Ask \"why?\" early and often, in public channels.",w:"Your fresh eyes are useful for a short window. Keep a running list of what confused you: it is the best input to the next version of this guide."},
- {n:26,c:"Being new",t:"Learn how your manager likes to work, and tell them how you do.",w:"Ask whether they have a \"working with me\" doc. If not, cover it in an early 1:1: how they like asks, how fast they expect replies, how they give feedback."},
- {n:27,c:"Being new",t:"Share work early and rough.",w:"A half-finished outline on day two gets better direction than a polished draft on day ten."},
- {n:28,c:"Being new",t:"Check names, numbers and dates before you send.",w:"Small errors in a shared tracker or message spread to everyone who reads it."},
+ {n:25,c:"Being new",t:"Ask \"why?\" early and often, in public channels.",w:"Your fresh eyes are useful for a short window. I found posting questions in public channels pretty uncomfortable at first, but I regularly found that nobody minded the new person asking. Often it was clarifying for others on the team too, and it helped me map who has expertise in which areas. Keep a running list of what confused you: it is the best input to the next version of this guide."},
+ {n:26,c:"Being new",t:"Learn how your manager likes to work, and ask for small feedback every week.",w:"Ask whether they have a \"working with me\" doc. If not, cover it in an early 1:1: how they like asks, how fast they expect replies, how they give feedback. Then ask each week whether there are small things you could do better, and what they saw that they liked."},
+ {n:27,c:"Being new",t:"Share work early and rough, and label how finished it is.",w:"A half-finished outline on day two gets better direction than a polished draft on day ten. At GiveWell it's really important to label how complete an idea is. Ten minutes of rough thoughts in a messy doc is fine, and so is a polished five-hour memo, as long as each is labeled so people can index on your level of certainty. Saying how sure you are also helps readers judge how much a correction would matter.",ex:[["do","10% draft: 10 minutes of rough thoughts"],["do","I'm highly uncertain about this"],["do","I generally think this is correct"]]},
 
- {n:29,c:"Workload and ownership",t:"Own your workload, including what doesn't get done.",w:"GiveWell gives people a lot of ownership over their own workload. If your priorities look wrong, or you're taking on more than you can do well, raise it yourself rather than waiting for your manager to notice. Malaria leadership has said they'd like to see more of this."},
- {n:30,c:"Workload and ownership",t:"When you take on something new, name the trade-off.",w:"Say how long it will take and what it pushes out. Your manager can then make the call with the real cost in front of them.",ex:[["do","Yes, I can take task B. I think it will take 5 more hours and mean that we don't do task C this week."],["dont","Sure, I'll fit it in."]]},
- {n:31,c:"Workload and ownership",t:"If you're overloaded, bring a proposal for what to drop.",w:"\"I'm swamped\" is hard to act on. A short list of what you'd push, do more slowly or hand off is easy to say yes or no to.",ex:[["do","I'm over capacity this week. I'd move the X memo to next Friday and reply more slowly on Y. Does that work?"]]}
+ {n:28,c:"Workload and ownership",t:"Own your workload, including what doesn't get done.",w:"GiveWell gives people a lot of ownership over their own workload. If your priorities look wrong, or you're taking on more than you can do well, raise it yourself rather than waiting for your manager to notice. Malaria leadership has said they'd like to see more of this."},
+ {n:29,c:"Workload and ownership",t:"When you take on something new, name the trade-off.",w:"Say how long it will take and what it pushes out. Your manager can then make the call with the real cost in front of them.",ex:[["do","Yes, I can take task B. I think it will take 5 more hours and mean that we don't do task C this week."],["dont","Sure, I'll fit it in."]]},
+ {n:30,c:"Workload and ownership",t:"If you're overloaded, bring a proposal for what to drop.",w:"\"I'm swamped\" is hard to act on. A short list of what you'd push, do more slowly or hand off is easy to say yes or no to.",ex:[["do","I'm over capacity this week. I'd move the X memo to next Friday and reply more slowly on Y. Does that work?"]]}
 ];
 var CATS=["Asks and decisions","Slack habits","Docs","Meetings","Being new","Workload and ownership"];
 
