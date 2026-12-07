@@ -114,12 +114,23 @@ nav button[aria-current="page"]{background:var(--panel);color:var(--ink);font-we
 .doc p{margin:0 0 14px}
 .doc ul,.doc ol{margin:0 0 14px;padding-left:28px}
 .doc li{margin-bottom:8px}
-.doc ol.norms>li{margin-bottom:16px;padding-left:4px;scroll-margin-top:120px}
-.doc ol.norms>li::marker{font-weight:700;color:var(--accent)}
+.doc.wide{max-width:1060px}
+.doc.wide>p,.doc.wide>.toc,.doc.wide>h1,.doc.wide>.byline{max-width:740px}
+.doc ol.norms{list-style:none;padding:0;margin:0 0 10px}
+.doc ol.norms>li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,.95fr);column-gap:22px;padding:14px 0;margin:0;border-top:1px solid var(--line);scroll-margin-top:130px}
+.doc ol.norms>li:first-child{border-top:0}
+.doc ol.norms>li::before{content:attr(value) ".";font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .doc ol.norms>li:target{background:var(--accent-soft);border-radius:8px;box-shadow:0 0 0 8px var(--accent-soft)}
-.doc ol.norms ul{margin:6px 0 0;padding-left:22px;font-size:15.5px;color:var(--muted)}
-.doc ol.norms ul li{margin-bottom:3px}
-.doc ol.norms ul b{color:var(--ink);font-weight:600}
+.doc .nt b{font-weight:650}
+.doc .nx{display:flex;flex-direction:column;gap:6px}
+.doc .nx .exi{font-size:14.5px;line-height:1.5;padding:8px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.doc .nx .exi i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.doc .nx .exi.do{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 28%,var(--line))}
+.doc .nx .exi.do i{color:var(--good)}
+.doc .nx .exi.dont{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 28%,var(--line))}
+.doc .nx .exi.dont i{color:var(--bad)}
+.doc .nx .exi.say i,.doc .nx .exi.ag i{color:var(--accent)}
+.doc .nx .exi.ag{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
 .toc{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 0}
 .toc a{color:var(--accent);white-space:nowrap}
 
@@ -195,6 +206,8 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 @media (max-width:860px){
   .hero,.grid7,.doors{grid-template-columns:1fr}
   .doc{font-size:16px}.doc h1{font-size:25px}
+  .doc ol.norms>li{grid-template-columns:30px minmax(0,1fr);row-gap:10px}
+  .doc .nx{grid-column:2}
   .tiles,.stats{grid-template-columns:repeat(2,1fr)}
   .row,.row.r3{grid-template-columns:1fr;gap:3px}
   .row.r3 .badge{justify-self:start;margin-top:4px}
@@ -260,7 +273,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 
   <!-- Norms -->
   <div class="view" id="v-norms" hidden>
-    <article class="doc">
+    <article class="doc wide">
       <h1>New hires guide</h1>
       <p class="byline">James Bedford, Chief of Staff, Malaria</p>
       <p class="toc" id="toc"></p>
@@ -397,7 +410,7 @@ var NORMS=[
 
  {n:23,c:"Meetings",t:"Give every agenda a clear purpose that people can pre-read.",w:"Say what the meeting is for and what it needs to decide or produce, with enough context that people can form a take before you discuss it. The discussion then starts from views, not from a briefing.",ex:[["do","Purpose: pick option A or B for the review date. Pre-read: section 2 lays out both."],["dont","Agenda: review dates"]]},
  {n:24,c:"Meetings",t:"Send the agenda and any preread a day ahead, and link them in the calendar invite.",w:"Put the agenda link in the invite description, and check that everyone invited can open the Google Doc. If people have read it, skip the voiceover and go straight to discussion. A good practice is to spend the first 5 to 10 minutes reading written updates together, so everyone starts on the same page."},
- {n:25,c:"Meetings",t:"Add things to the agenda however you like.",w:"You don't need permission or a set format to put something on a shared agenda. Add it, and say what you need from it: a decision, input or an FYI."},
+ {n:25,c:"Meetings",t:"Add things to the agenda however you like.",w:"You don't need permission or a set format to put something on a shared agenda. Add it, and say what you need from it: a decision, input or an FYI.",ex:[["ag","[JB] [Name] and [Name]: which owner and January date can we commit to for the recommendation? (link to context)"],["ag","Quick decisions. Team, can you write a yes/no or a clear next step for me on each? [JB] Do people know yet about the February workshop travel? [Name]: yes/no, with a date to complete"],["ag","[JB] [Name] flagged on Slack that the estimate could come in below what we planned for. Where do we land on the options below, and who owns each? (link to thread)"]]},
  {n:26,c:"Meetings",t:"End every meeting with decisions, owners and dates, and post them within a day.",w:"Post in the relevant thread or channel so people who were not in the room can see them."},
 
  {n:27,c:"Being new",t:"Ask \"why?\" early and often, in public channels.",w:"Your fresh eyes are useful for a short window. I found posting questions in public channels pretty uncomfortable at first, but I regularly found that nobody minded the new person asking. Often it was clarifying for others on the team too, and it helped me map who has expertise in which areas. Keep a running list of what confused you: it is the best input to the next version of this guide."},
@@ -505,11 +518,11 @@ function el(tag,attrs){
 function link(t,u){return el("a",{href:u,target:"_blank",rel:"noopener",text:t})}
 function parts(v){return v.map(function(p){return Array.isArray(p)?link(p[0],p[1]):p})}
 function $(id){return document.getElementById(id)}
-var EXL={"do":"Do",dont:"Avoid",say:"Example reply"};
+var EXL={"do":"Do",dont:"Avoid",say:"Example reply",ag:"From one of James's agendas"};
 
 function normItem(o){
-  var ex=o.ex&&el("ul",null,o.ex.map(function(x){return el("li",null,el("b",{text:EXL[x[0]]+": "}),"\u201c"+x[1]+"\u201d")}));
-  return el("li",{id:"n"+o.n,value:String(o.n)},el("b",{text:o.t})," "+o.w,ex);
+  var ex=o.ex?el("div",{class:"nx"},o.ex.map(function(x){return el("div",{class:"exi "+x[0]},el("i",{text:EXL[x[0]]}),x[2]?x[1]:"\u201c"+x[1]+"\u201d")})):el("div",{class:"nx"});
+  return el("li",{id:"n"+o.n,value:String(o.n)},el("div",{class:"nt"},el("b",{text:o.t})," "+o.w),ex);
 }
 function normList(list){return el("ol",{class:"norms"},list.map(normItem))}
 function rowEl(r,who){
