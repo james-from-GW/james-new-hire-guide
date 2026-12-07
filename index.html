@@ -232,7 +232,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" data-go="norms">New hires guide</button>
       <button type="button" data-go="find">Where to find things</button>
       <button type="button" data-go="facts">Quick facts that James learned</button>
-      <button type="button" data-go="first30">First 30 days</button>
+      <button type="button" data-go="first30">First 60 days Hacks</button>
     </nav>
     <div class="top-r">
       <input id="q" type="search" placeholder="Search" aria-label="Search the guide">
@@ -266,7 +266,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>New hires guide</b><small>A bunch of norms or actions I think I learned that help you fit well with GiveWell work culture.</small><i>Read the guide</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
-      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Ten small things to do in your first month, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
+      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 60 days Hacks</b><small>Ten small things to do in your first two months, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
     </div>
     <section class="card">
       <h2>Quick list: where to find things</h2>
@@ -328,7 +328,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
   <!-- First 30 -->
   <div class="view" id="v-first30" hidden>
     <div class="page-h">
-      <h1>First 30 days</h1>
+      <h1>First 60 days Hacks</h1>
       <p>Ten small things that pay off for the rest of your time here. Ticks are saved in this browser only.</p>
     </div>
     <section class="card">
@@ -628,7 +628,7 @@ function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){
 [[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
-INDEX.push({kind:"First 30 days",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 30 days page, with a copy button"}))}});
+INDEX.push({kind:"First 60 days Hacks",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 60 days Hacks page, with a copy button"}))}});
 STATS.forEach(function(s){INDEX.push({kind:"Quick fact",text:s.big+" "+s.t+" "+s.s,make:function(){return el("div",{class:"row"},el("div",{class:"k",text:s.t}),el("div",{class:"v",text:s.big+". "+s.s}))}})});
 INDEX.push({kind:"Quick fact",text:"US holidays "+HOL.join(" "),make:function(){return el("div",{class:"row"},el("div",{class:"k",text:"US holidays (11)"}),el("div",{class:"v",text:HOL.join(", ")}))}});
 
