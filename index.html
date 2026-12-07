@@ -162,6 +162,19 @@ nav button[aria-current="page"]{background:var(--panel);color:var(--ink);font-we
 .hol span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--muted);margin:14px 0 0}
 
+/* Agenda template */
+.copy{margin-left:auto;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.tpl{border:1px solid var(--line);border-radius:12px;padding:18px 22px;background:var(--soft);font-size:15px}
+.tpl .d{font-weight:700;margin:0 0 10px;color:var(--muted);letter-spacing:.02em}
+.tpl ol{margin:0;padding-left:24px}
+.tpl>ol>li{margin-bottom:12px}
+.tpl>ol>li>b{display:block}
+.tpl ul{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.tpl ul ul{margin-top:2px}
+.tpl li li{margin-bottom:3px}
+.tpl em{font-style:normal;color:var(--muted)}
+
 /* Checklist */
 .todo{list-style:none;margin:0;padding:0}
 .todo li{border-top:1px solid var(--line)}
@@ -235,7 +248,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>New hires guide</b><small>A bunch of norms or actions I think I learned that help you fit well with GiveWell work culture.</small><i>Read the guide</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
-      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Ten small things to do in your first month, as a checklist you can tick.</small><i>Open the checklist</i></button>
+      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 30 days</b><small>Ten small things to do in your first month, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
     </div>
     <section class="card">
       <h2>Quick list: where to find things</h2>
@@ -304,6 +317,11 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <h2>Your checklist <span class="count" id="c-todo"></span></h2>
       <div class="prog"><i id="bar"></i></div>
       <ul class="todo" id="todo"></ul>
+    </section>
+    <section class="card" id="agenda">
+      <h2>1:1 agenda template <button type="button" class="copy" id="copyAgenda">Copy template</button></h2>
+      <p class="sub">Adapted from the James - Julie 1:1 doc. Copy a blank for each meeting into a running doc, newest on top, under a MONTH DD, YYYY heading.</p>
+      <div class="tpl" id="tpl"></div>
     </section>
   </div>
 </main>
@@ -454,6 +472,14 @@ var KNOW=[
  {k:"Meals",v:["Covered when traveling, with external partners, and at team events on your manager's budget. When traveling, the ",["Expense Policy",L.expense]," suggests up to about $90 a day including tax and tip (roughly $25 breakfast, $25 lunch, $40 dinner). Dinner when working late is not listed in the policy"]},
  {k:"Benefits enrollment",v:["Open enrollment runs in November for coverage starting December 1, in Employee Navigator"]}
 ];
+var AGENDA=[
+ ["Manager's read on priorities + new adds",[["None",["Here you should ask your manager: what is your view of our priorities right now?"]]]],
+ ["Your priority agenda items",[["Quick decisions",[["None",["Add things here that need a <2 min yes/no or A/B/C decision"]]]],["Discussion points",[["None",["Add things here that need brainstorming, context building, or pros/cons argumentation"]]]]]],
+ ["Things I'm confused about (ask for a sitrep)",[["Add to the list as things come up in your first 8 weeks"]]],
+ ["Weekly feedback",[["Weekly feedback ask: what did I do that you liked? Anything I did, or didn't do, that you didn't like?"]]],
+ ["FYIs, background info",[["FYIs"]]],
+ ["Dead fish \ud83d\udc80\ud83d\udc1f",[["Pain points and feedback, before they start to stink"]]]
+];
 var TODO=[
  "Ask your manager how they like to receive asks, and how fast they expect replies",
  "Ask your manager for a rundown of every meeting you're in: who the people are, and how you'll work with them",
@@ -541,6 +567,24 @@ TODO.forEach(function(t,i){
 });
 prog();
 
+/* 1:1 agenda template */
+function sub(items){return el("ul",null,items.map(function(it){var t=Array.isArray(it)?it[0]:it,kids=Array.isArray(it)?it[1]:null;
+  var guide=kids&&kids.length===1&&!Array.isArray(kids[0])&&t==="None";
+  return el("li",null,t,guide?el("em",{text:" ["+kids[0]+"]"}):null,(!guide&&kids)?sub(kids):null)}))}
+$("tpl").append(el("p",{class:"d",text:"MONTH DD, YYYY"}),el("ol",null,AGENDA.map(function(a){return el("li",null,el("b",{text:a[0]}),sub(a[1]))})));
+function agendaText(){
+  var out=["MONTH DD, YYYY"];
+  function walk(items,depth){items.forEach(function(it){var t=Array.isArray(it)?it[0]:it,kids=Array.isArray(it)?it[1]:null;
+    var guide=kids&&kids.length===1&&!Array.isArray(kids[0])&&t==="None";
+    out.push(new Array(depth+1).join("    ")+"- "+t+(guide?" ["+kids[0]+"]":""));if(!guide&&kids)walk(kids,depth+1)})}
+  AGENDA.forEach(function(a,i){out.push((i+1)+". "+a[0]);walk(a[1],1)});
+  return out.join("\n");
+}
+$("copyAgenda").addEventListener("click",function(){var b=this,t=agendaText();
+  function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy template"},1600)}
+  try{navigator.clipboard.writeText(t).then(done,function(){prompt("Copy the template:",t)})}catch(e){prompt("Copy the template:",t)}
+});
+
 /* views */
 var VIEWS=["home","norms","find","facts","first30"],cur="home";
 function show(v,keepScroll){
@@ -567,6 +611,7 @@ function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){
 [[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
+INDEX.push({kind:"First 30 days",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 30 days page, with a copy button"}))}});
 STATS.forEach(function(s){INDEX.push({kind:"Quick fact",text:s.big+" "+s.t+" "+s.s,make:function(){return el("div",{class:"row"},el("div",{class:"k",text:s.t}),el("div",{class:"v",text:s.big+". "+s.s}))}})});
 INDEX.push({kind:"Quick fact",text:"US holidays "+HOL.join(" "),make:function(){return el("div",{class:"row"},el("div",{class:"k",text:"US holidays (11)"}),el("div",{class:"v",text:HOL.join(", ")}))}});
 
