@@ -292,6 +292,11 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <h1>Where to find things</h1>
       <p>James gathered these in his first weeks at GiveWell. Some may be out of date or not match HR's current guidance, so treat HR and the linked documents as the final word. They are here because they were useful. This page covers US-based staff only. Links open only for signed-in GiveWell staff.</p>
     </div>
+    <section class="card">
+      <h2>Regular meetings to know about <span class="count" id="c-meet"></span></h2>
+      <div class="rows" id="meetings"></div>
+      <p class="note">Times from the calendar in December 2026. Check the invite for this week's date and link.</p>
+    </section>
     <div class="tiles" id="tiles"></div>
     <section class="card">
       <h2>Start here <span class="count" id="c-start"></span></h2>
@@ -377,6 +382,8 @@ var L={
   travel:D+"14opr69lIZ13-9r1PGpMTFA9ODZ2oxCDqd7whQCMQ6Qo/edit?tab=t.0",
   comp:D+"14Y5j7kNF6OcqX-RageNrn2M6LHW2KC9or8qQP1Mt5p0/edit?tab=t.0",
   hub:"https://curly-journey-v6263vn.pages.github.io/",
+  rtm:D+"1Jx3qoqqXVimnYDD5CH-Y_h6SRQiK6LUkRSHHg17Zi5s/edit?tab=t.lvpkwveyji7",
+  elieguide:D+"13wx60B2gp9QOqxVhUJDt8uN9VsEm0iw2_dWCGKV_2YQ/edit?tab=t.0",
   pto:D+"1_H5EgrCPwiMIPn90PLRQENoKjS7cNzcrBX6EEkDqFv4/edit",
   paylocity:"https://login.paylocity.com/Escher/Escher_WebUI/employeeselfservice/home/index?area=employees&view=EmployeePortal&HelpPageQueryString=View",
   billapp:"https://app.divvy.co/login",
@@ -435,6 +442,12 @@ var TILES=[
  {e:"📇",t:"Staff directory",s:"Contact details for everyone",u:L.dir}
 ];
 /* rows: k = label (plain or [text,url]), v = array of strings and [text,url] links */
+var MEET=[
+ {k:"All Staff Meeting",v:["Tuesdays, 10:00-11:00 AM PT / 1:00-2:00 PM ET, every few weeks (next: Tue Dec 15). The whole organization, on Zoom."]},
+ {k:"Research team meeting",v:["Every other Thursday, 9:05-10:00 AM PT / 12:05-1:00 PM ET. Run by Hannah Bell; the ",["agenda doc",L.rtm]," is linked in the invite."]},
+ {k:"Elie's office hours (optional)",v:["Every other Monday, 9:00-9:30 AM PT / 12:00-12:30 PM ET. Drop questions or topics in the #ask-elie Slack channel any time beforehand."]},
+ {k:"New hire intro with Elie",v:["A one-off 25-minute intro in your first weeks, scheduled for you with other recent hires. Read the ",["Guide to working with Elie",L.elieguide]," before it."]}
+];
 var START=[
  {k:"The front door for policies, people and processes",v:[["GiveWell Handbook",L.handbook]," (owned by People Ops)"]},
  {k:"The intranet",v:["GiveWiki, for example its ",["benefits pages",L.wikiBen]," and ",["performance reviews page",L.wikiPerf]]},
@@ -558,6 +571,7 @@ TOPICS.forEach(function(t,i){
 });
 
 ["tiles","homeTiles"].forEach(function(h){TILES.forEach(function(t){$(h).append(el("a",{class:"tile",href:t.u,target:"_blank",rel:"noopener"},el("span",{class:"em","aria-hidden":"true",text:t.e}),el("b",{text:t.t}),el("small",{text:t.s})))})});
+MEET.forEach(function(r){$("meetings").append(rowEl(r))});$("c-meet").textContent=MEET.length;
 START.forEach(function(r){$("start").append(rowEl(r))});$("c-start").textContent=START.length;
 POL.forEach(function(r){$("policies").append(rowEl(r))});$("c-pol").textContent=POL.length;
 function drawSites(w){
@@ -627,7 +641,7 @@ window.addEventListener("hashchange",route);route();
 var INDEX=[];
 NORMS.forEach(function(o){INDEX.push({kind:"Norm "+o.n,text:o.t+" "+o.w+" "+(o.ex||[]).map(function(x){return x[1]}).join(" "),make:function(){return normItem(o)}})});
 function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")}
-[[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
+[[MEET,"Regular meeting"],[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
 INDEX.push({kind:"First 60 days Hacks",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 60 days Hacks page, with a copy button"}))}});
