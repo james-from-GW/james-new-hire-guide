@@ -183,9 +183,23 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .game-help{margin:0;padding:9px 14px;font-size:12.5px;color:var(--muted);text-align:center}
 @media (max-width:520px){.game-bar{gap:10px;font-size:12.5px;flex-wrap:wrap}.game-bar>b{flex-basis:100%;margin:0}}
 
+/* Hub walkthrough */
+#v-hub .page-h p+p{margin-top:12px}
+#v-hub .page-h .note a{color:var(--accent);font-weight:550}
+.hub-open{display:inline-block;background:var(--accent);color:var(--panel);font-weight:650;font-size:14.5px;padding:9px 20px;border-radius:999px;text-decoration:none}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.steps li:before{content:counter(st);position:absolute;left:0;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13.5px}
+.steps b{display:block;color:var(--ink)}
+.steps a{color:var(--accent);font-weight:550}
+.hub-h3{margin:18px 0 4px;font-size:15.5px}
+.asks{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.asks li{background:var(--accent-soft);border-radius:14px;padding:8px 14px;font-size:14px}
+
 /* Home doors */
 .doors{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
 .door{text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--panel);cursor:pointer;transition:border-color .15s,transform .15s;display:block}
+.door.wide{grid-column:1/-1}
 .door:hover{border-color:var(--accent);transform:translateY(-1px)}
 .door .em{font-size:24px;display:block;margin-bottom:8px}
 .door b{display:block;font-size:17px;letter-spacing:-.01em}
@@ -325,6 +339,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" data-go="find">Where to find things</button>
       <button type="button" data-go="facts">Quick facts that James learned</button>
       <button type="button" data-go="first30">First 60 days Hacks</button>
+      <button type="button" data-go="hub">Malaria Hub walkthrough</button>
     </nav>
     <div class="top-r">
       <input id="q" type="search" placeholder="Search" aria-label="Search the guide">
@@ -365,6 +380,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
       <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">🐚</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
       <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">⚓</span><b>First 60 days Hacks</b><small>Ten small things to do in your first two months, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
+      <button type="button" class="door wide" data-go="hub"><span class="em" aria-hidden="true">🦟</span><b>Malaria Hub walkthrough</b><small>What's on the malaria team's hub, page by page, and how to link it to your Claude so you can just ask.</small><i>Take the tour</i></button>
     </div>
     <section class="card">
       <h2>Quick list: where to find things</h2>
@@ -445,6 +461,36 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <h2>1:1 agenda template <button type="button" class="copy" id="copyAgenda">Copy template</button></h2>
       <p class="sub">Adapted from the James - Julie 1:1 doc. Copy a blank for each meeting into a running doc, newest on top, under a MONTH DD, YYYY heading.</p>
       <div class="tpl" id="tpl"></div>
+    </section>
+  </div>
+
+  <!-- Malaria Hub walkthrough -->
+  <div class="view" id="v-hub" hidden>
+    <div class="page-h">
+      <h1>Malaria Hub walkthrough</h1>
+      <p>The Malaria Team Hub is the malaria team's private site: the latest shared picture of the team's plans, meetings, people and documents. Start there when you're wondering "when is that due?", "who owns this?" or "where is that doc?"</p>
+      <p><a class="hub-open" id="hubOpen" target="_blank" rel="noopener">Open the Malaria Hub</a></p>
+      <p class="note">Can't open it? You need to be signed in to GitHub with an account that's in GiveWell's GitHub organization. If you don't have one yet, file an <a id="hubTicket" target="_blank" rel="noopener">Operations ticket</a> or ask James.</p>
+      <p class="note">The first time you visit, the hub asks which describes you. Pick <b>Malaria Team</b> to see everything below. <b>Not on the Malaria Team</b> takes you to a one-page overview instead, and you can switch at the bottom of any page.</p>
+    </div>
+    <section class="card">
+      <h2>What's on each page <span class="count" id="c-hub"></span></h2>
+      <div class="rows" id="hubPages"></div>
+    </section>
+    <section class="card" id="hub-claude">
+      <h2>Link it to your Claude</h2>
+      <p class="sub">You do this once, and it takes a few minutes. After that, your Claude checks the hub first when you ask about the team's plans.</p>
+      <ol class="steps" id="hubSteps"></ol>
+      <h3 class="hub-h3">Which Claude should I use?</h3>
+      <div class="rows" id="hubWhich"></div>
+    </section>
+    <section class="card">
+      <h2>Things to ask once it's linked</h2>
+      <ul class="asks" id="hubAsks"></ul>
+    </section>
+    <section class="card">
+      <h2>Good to know</h2>
+      <div class="rows" id="hubKnow"></div>
     </section>
   </div>
 </main>
@@ -594,7 +640,7 @@ var START=[
  {k:"Anything from IT, HR, Finance, Office, Events or Website",v:[["Operations ticket form",L.ticket],". Pick \"Other\" if unsure and it gets routed"]},
  {k:"A quick HR question",v:["#hr-help in Slack, or the HR inbox"]},
  {k:"A tech question for the hive mind",v:["#apps-discussion in Slack"]},
- {k:"The malaria team's plans, meetings and documents",v:[["Malaria Team Hub",L.hub]," (sign in with your GiveWell GitHub account)"]},
+ {k:"The malaria team's plans, meetings and documents",v:[["Malaria Team Hub",L.hub]," (sign in with your GiveWell GitHub account). See the ",["walkthrough","#hub"]]},
  {k:"Who to ask about a topic",v:[["Domain Expertise Guide",L.domain]]},
  {k:"Someone's contact details",v:[["Staff directory",L.dir]]},
  {k:"The org chart",v:[["GiveWell Live Org Chart",L.org]," (the Claude version, and the most current). Lattice has an older one"]},
@@ -654,6 +700,35 @@ var KNOW=[
  {k:"Meals",v:["Covered when traveling, with external partners, and at team events on your manager's budget. When traveling, the ",["Expense Policy",L.expense]," suggests up to about $90 a day including tax and tip (roughly $25 breakfast, $25 lunch, $40 dinner). Dinner when working late is not listed in the policy"]},
  {k:"Benefits enrollment",v:["Open enrollment runs in November for coverage starting December 1, in ",["Employee Navigator",L.empnav]]}
 ];
+var HUBP=[
+ {k:["Meetings",L.hub],v:["The home page. Standing and one-off team meetings, who joins each one, and times in your own time zone. At the bottom is the parking lot: open questions that need a cross-team meeting and don't have a home yet"]},
+ {k:["Gantt timeline",L.hub+"gantt.html"],v:["Every step of the team's plan, with its owner, its date and how firm that date is. Use the switch at the top to see it as a chart, a flow of decisions or a list of deliverables. ",["My Next Two Weeks",L.hub+"gantt.html?view=mine"]," shows one person's steps and who is waiting on whom"]},
+ {k:["Updates",L.hub+"updates.html"],v:["Short, dated posts on what leadership is working on. A good first read when you join or come back from time off"]},
+ {k:["Team",L.hub+"team.html"],v:["Who is on the team, where they are and their local time, who is out over the next 12 weeks, and who to ask about what"]},
+ {k:["Key documents",L.hub+"docs.html"],v:["The team's main docs, meeting notes and trackers in one list. A padlock means not everyone has access"]},
+ {k:["Changelog",L.hub+"changelog.html"],v:["What changed on the hub, newest first"]},
+ {k:["Overview",L.hub+"overview.html"],v:["One page for colleagues outside the malaria team: what the work is, key dates and who to talk to"]}
+];
+var HUBS=[
+ ["Open the hub's Meetings page.",["Go to the ",["Malaria Hub",L.hub],". Near the top there's a banner called \"Use Claude with the hub\"."]],
+ ["Press \"Copy Claude prompt\".",["It copies a ready-made set of instructions. Press \"See it\" if you want to read them first."]],
+ ["Paste it into a new Claude chat and send it.",["Claude saves the instructions so they apply to every future chat, and tells you where it saved them."]],
+ ["Sign in to GitHub if Claude asks.",["Claude reads the hub through your GitHub account. In Claude Code, it will walk you through a command called gh auth login."]],
+ ["Check that it worked.",["Claude finishes by telling you the date and first point of the latest leadership update. Compare that with the ",["Updates page",L.hub+"updates.html"],". If they match, you're linked. If Claude can't reach the hub, it tells you what's missing. If it says \"not found\", your GitHub account may not have access yet: ask James."]],
+ ["Tell Claude your full name when it asks.",["The hub uses short names, and some people on the team share a first name. Once Claude knows which one is you, \"what's due from me?\" works."]]
+];
+var HUBW=[
+ {k:"Claude Code",v:["The most reliable. It reads the hub live and, with your OK, can send change suggestions for you"]},
+ {k:"claude.ai or Cowork",v:["Works if GitHub is connected to your Claude. If it isn't, Claude will ask you to paste in what's on the page"]}
+];
+var HUBA=["What's due from me in the next month?","What am I waiting on, and who's waiting on me?","Who's out next week?","Who should I ask about data collection?","What changed on the timeline this week?","Catch me up on the last two weeks of leadership updates","What's in the parking lot?","Suggest a change: this step has moved to Friday"];
+var HUBK=[
+ {k:"It's a starting point, not the final word",v:["The hub pulls from the team's trackers, documents and calendars. If they disagree, trust the source and flag the difference"]},
+ {k:"Spotted something wrong?",v:["Press \"Submit a change\" at the bottom right of any hub page, or ask your Claude to suggest the change. Claude should show you the message before it sends anything"]},
+ {k:"Dates move",v:["Ask Claude how fresh its answer is. It should give an \"as of\" date"]},
+ {k:"The prompt gets updated",v:["If Claude says there's a newer version, copy it from the banner again and paste it in"]},
+ {k:"Keep it inside GiveWell",v:["The hub is private and some of what's on it is confidential, so don't paste it anywhere outside GiveWell"]}
+];
 var AGENDA=[
  ["Manager's read on priorities + new adds",[["None",["Here you should ask your manager: what is your view of our priorities right now?"]]]],
  ["Your priority agenda items",[["Quick decisions",[["None",["Add things here that need a <2 min yes/no or A/B/C decision"]]]],["Discussion points",[["None",["Add things here that need brainstorming, context building, or pros/cons argumentation"]]]]]],
@@ -682,7 +757,7 @@ function el(tag,attrs){
   for(i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c))c.forEach(function(x){if(x!=null&&x!==false)e.append(x)});else e.append(c)}
   return e;
 }
-function link(t,u){return el("a",{href:u,target:"_blank",rel:"noopener",text:t})}
+function link(t,u){return u.charAt(0)==="#"?el("a",{href:u,text:t}):el("a",{href:u,target:"_blank",rel:"noopener",text:t})}
 function parts(v){return v.map(function(p){return Array.isArray(p)?link(p[0],p[1]):p})}
 function $(id){return document.getElementById(id)}
 var EXL={"do":"Do",dont:"Avoid",say:"Example reply",ag:"From one of James's agendas"};
@@ -734,6 +809,12 @@ STATS.forEach(function(s){$("stats").append(el("div",{class:"stat"},el("div",{cl
 HOL.forEach(function(h){$("hol").append(el("span",{text:h}))});
 KNOW.forEach(function(r){$("know").append(rowEl(r))});
 
+/* Malaria Hub walkthrough */
+$("hubOpen").href=L.hub;$("hubTicket").href=L.ticket;$("c-hub").textContent=HUBP.length;
+[[HUBP,"hubPages"],[HUBW,"hubWhich"],[HUBK,"hubKnow"]].forEach(function(g){g[0].forEach(function(r){$(g[1]).append(rowEl(r))})});
+HUBS.forEach(function(x){$("hubSteps").append(el("li",null,el("b",{text:x[0]}),parts(x[1])))});
+HUBA.forEach(function(t){$("hubAsks").append(el("li",{text:"\u201c"+t+"\u201d"}))});
+
 /* checklist, saved per browser */
 var KEY="nhg-todo",done={};
 try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
@@ -767,7 +848,7 @@ $("copyAgenda").addEventListener("click",function(){var b=this,t=agendaText();
 });
 
 /* views */
-var VIEWS=["home","norms","find","facts","first30"],cur="home";
+var VIEWS=["home","norms","find","facts","first30","hub"],cur="home";
 function show(v,keepScroll){
   if(VIEWS.indexOf(v)<0)v="home";cur=v;
   VIEWS.forEach(function(x){$("v-"+x).hidden=x!==v});
@@ -789,9 +870,10 @@ window.addEventListener("hashchange",route);route();
 var INDEX=[];
 NORMS.forEach(function(o){INDEX.push({kind:"Norm "+o.n,text:o.t+" "+o.w+" "+(o.ex||[]).map(function(x){return x[1]}).join(" "),make:function(){return normItem(o)}})});
 function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")+(r.g?" "+SITE_GROUPS.filter(function(g){return g[0]===r.g})[0].slice(1).join(" "):"")}
-[[MEET,"Regular meeting"],[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
+[[MEET,"Regular meeting"],[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"],[HUBP,"Malaria Hub"],[HUBW,"Malaria Hub"],[HUBK,"Malaria Hub"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
+INDEX.push({kind:"Malaria Hub",text:"Link the Malaria Hub to your Claude connect set up prompt github "+HUBS.map(function(x){return x[0]}).join(" "),make:function(){var a=el("a",{href:"#hub",text:"Link the Malaria Hub to your Claude"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";history.replaceState(null,"","#hub");show("hub");$("hub-claude").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"Six steps, on the Malaria Hub walkthrough page"}))}});
 INDEX.push({kind:"First 60 days Hacks",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 60 days Hacks page, with a copy button"}))}});
 STATS.forEach(function(s){INDEX.push({kind:"Quick fact",text:s.big+" "+s.t+" "+s.s,make:function(){return el("div",{class:"row"},el("div",{class:"k",text:s.t}),el("div",{class:"v",text:s.big+". "+s.s}))}})});
 INDEX.push({kind:"Quick fact",text:"US holidays "+HOL.join(" "),make:function(){return el("div",{class:"row"},el("div",{class:"k",text:"US holidays (11)"}),el("div",{class:"v",text:HOL.join(", ")}))}});
