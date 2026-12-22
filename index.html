@@ -224,6 +224,10 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .tile b{display:block;font-size:14.5px}
 .tile small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 .tile b:after{content:" ↗";color:var(--muted);font-weight:400}
+.sgroup{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 4px}
+.sgroup h3{margin:0;font-size:15.5px}
+.sgroup>p{margin:2px 0 8px;font-size:13px;color:var(--muted)}
+.sgroup .row:first-child{border-top:1px solid var(--line)}
 .rows{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:minmax(180px,.9fr) 1.9fr;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
 .row:first-child{border-top:0}
@@ -385,7 +389,8 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
     </section>
     <section class="card">
       <h2>Which site for what <span class="count" id="c-sites"></span></h2>
-      <div class="rows" id="sites"></div>
+      <p class="note" style="margin:0 0 6px"><b>The three that are easy to mix up:</b> Paylocity pays you. Employee Navigator is where you choose benefits. Navia is where you spend HSA, FSA and commuter money.</p>
+      <div id="sites"></div>
     </section>
   </div>
 
@@ -486,6 +491,8 @@ var L={
   pto:D+"1_H5EgrCPwiMIPn90PLRQENoKjS7cNzcrBX6EEkDqFv4/edit",
   paylocity:"https://login.paylocity.com/Escher/Escher_WebUI/employeeselfservice/home/index?area=employees&view=EmployeePortal&HelpPageQueryString=View",
   billapp:"https://app.divvy.co/login",
+  empnav:"https://www.employeenavigator.com/benefits/account/login",
+  lastpass:"https://lastpass.com/vault/",
   voya:"http://www.voyaretirementplans.com",
   lattice:"https://givewell.latticehq.com/login",
   carrot:"https://www.get-carrot.com/employee-support",
@@ -571,21 +578,31 @@ var POL=[
  {k:["Guidance for International Travel",L.travel],v:["Research-specific travel guidance"]},
  {k:["Compensation and Career Advancement",L.comp],v:["How pay and levels work"]}
 ];
+/* g = group. Groups show in SITE_GROUPS order: [id, heading, what it covers] */
+var SITE_GROUPS=[
+ ["pay","\ud83d\udcb5 Pay and time off","Getting paid, and recording days away"],
+ ["spend","\ud83d\udcb3 Expenses","Spending GiveWell money, or getting reimbursed"],
+ ["ben","\ud83e\ude7a Health, retirement and other benefits","Choosing your benefits, then using them"],
+ ["work","\ud83d\uddc2\ufe0f Tasks and files","Tracking work and finding forms"],
+ ["it","\ud83d\udd11 Passwords, IT help and training","Getting into things, and getting unstuck"],
+ ["ppl","\ud83d\udc65 Looking people up","Who does what, and who reports to whom"]
+];
 var SITES=[
- {k:["Paylocity",L.paylocity],w:"us",v:[["Payroll, pay stubs and W-2s",L.paylocity],", ",["recording PTO and sick time",L.pto]," (rules in the ",["Time Off Policy",L.timeoff],"), and the Handbook acknowledgement"]},
- {k:["Bill (formerly Divvy)",L.billapp],w:"us",v:["Company card, budgets, receipts, reimbursements (",["setup guide",L.bill],", ",["Expense Policy",L.expense],")"]},
- {k:"Employee Navigator",w:"us",v:["Choosing or changing benefits at open enrollment (see the ",["benefits pages",L.wikiBen],")"]},
- {k:"Navia",w:"us",v:["Commuter benefits (transit and parking), which you can start or stop any time"]},
- {k:["Voya",L.voya],w:"us",v:["403(b) retirement plan"]},
- {k:"Benefit Advocate Center",w:"us",v:["Problems with health, dental, vision, FSA, life or disability claims (contact details in the ",["Handbook",L.handbook],")"]},
- {k:"Sparrow",w:"us",v:["Leave management partner for parental leave (see the ",["Guide to Leaves of Absence",L.leaves],")"]},
- {k:["Carrot",L.carrot],w:"all",v:["Fertility and family-forming benefit"]},
- {k:["Asana",L.asana],w:"all",v:["Tasks, projects and ",["ops tickets",L.ticket]]},
- {k:"Box",w:"all",v:["Benefit guides, forms and NDA templates"]},
- {k:"Ethena",w:"all",v:["Required compliance training in week one"]},
- {k:"LastPass",w:"all",v:["Passwords"]},
- {k:"Ignition",w:"all",v:["Outside IT vendor. ",["Tech tickets",L.ticket]," may be answered by them by email"]},
- {k:["Lattice",L.lattice],w:"all",v:["An older org chart. Use the ",["GiveWell Live Org Chart",L.org]," for the current one"]}
+ {g:"pay",k:["Paylocity",L.paylocity],w:"us",v:["Pay stubs, W-2s and payroll. Also where you ",["record PTO and sick time",L.pto]," (rules in the ",["Time Off Policy",L.timeoff],") and acknowledge the Handbook"]},
+ {g:"pay",k:"Sparrow",w:"us",v:["Arranging parental leave (see the ",["Guide to Leaves of Absence",L.leaves],")"]},
+ {g:"spend",k:["Bill (formerly Divvy)",L.billapp],w:"us",v:["Company card, budgets, receipts and reimbursements (",["setup guide",L.bill],", ",["Expense Policy",L.expense],")"]},
+ {g:"ben",k:["Employee Navigator",L.empnav],w:"us",v:["Choosing your benefits: when you join, at open enrollment, and setting your HSA amount (see the ",["benefits pages",L.wikiBen],")"]},
+ {g:"ben",k:"Navia",w:"us",v:["Using your HSA, FSA and commuter (transit and parking) money: balances, claims and commuter orders"]},
+ {g:"ben",k:["Voya",L.voya],w:"us",v:["403(b) retirement plan"]},
+ {g:"ben",k:["Carrot",L.carrot],w:"all",v:["Fertility and family-forming benefit"]},
+ {g:"ben",k:"Benefit Advocate Center",w:"us",v:["Help when a health, dental, vision, FSA, life or disability claim goes wrong (contact details in the ",["Handbook",L.handbook],")"]},
+ {g:"work",k:["Asana",L.asana],w:"all",v:["Tasks, projects and ",["ops tickets",L.ticket]]},
+ {g:"work",k:"Box",w:"all",v:["Benefit guides, forms and NDA templates"]},
+ {g:"it",k:["LastPass",L.lastpass],w:"all",v:["Storing every work password except two: your laptop password and your LastPass master password. Needs two-step login with an authenticator app on your phone"]},
+ {g:"it",k:"Ignition",w:"all",v:["GiveWell's outside IT partner. You don't log in: file a ",["tech ticket",L.ticket]," and they may answer by email"]},
+ {g:"it",k:"Ethena",w:"all",v:["Required compliance training in week one"]},
+ {g:"ppl",k:["GiveWell Live Org Chart",L.org],w:"all",v:["The current org chart. Use this one first"]},
+ {g:"ppl",k:["Lattice",L.lattice],w:"all",v:["Has an older org chart"]}
 ];
 var STATS=[
  {big:"~6th + 25th",t:"Pay dates",s:"Twice a month. Roughly: dates can shift around weekends"},
@@ -601,7 +618,7 @@ var KNOW=[
  {k:"Money you can spend",v:["Wellness stipend, professional development allowance, phone and internet reimbursement, workstation and coworking budgets. Amounts are in the ",["Expense Policy",L.expense]]},
  {k:"Working late or early",v:["A cab or rideshare is covered before 7:00 or after 8:00 PM for a work reason. Ask your manager first if it will be more than once a month"]},
  {k:"Meals",v:["Covered when traveling, with external partners, and at team events on your manager's budget. When traveling, the ",["Expense Policy",L.expense]," suggests up to about $90 a day including tax and tip (roughly $25 breakfast, $25 lunch, $40 dinner). Dinner when working late is not listed in the policy"]},
- {k:"Benefits enrollment",v:["Open enrollment runs in November for coverage starting December 1, in Employee Navigator"]}
+ {k:"Benefits enrollment",v:["Open enrollment runs in November for coverage starting December 1, in ",["Employee Navigator",L.empnav]]}
 ];
 var AGENDA=[
  ["Manager's read on priorities + new adds",[["None",["Here you should ask your manager: what is your view of our priorities right now?"]]]],
@@ -673,13 +690,11 @@ TOPICS.forEach(function(t,i){
 MEET.forEach(function(r){$("meetings").append(rowEl(r))});$("c-meet").textContent=MEET.length;
 START.forEach(function(r){$("start").append(rowEl(r))});$("c-start").textContent=START.length;
 POL.forEach(function(r){$("policies").append(rowEl(r))});$("c-pol").textContent=POL.length;
-function drawSites(w){
-  var host=$("sites");host.textContent="";
-  var list=SITES.filter(function(r){return w==="any"||r.w===w||r.w==="all"});
-  list.forEach(function(r){host.append(rowEl(r))});
-  $("c-sites").textContent=list.length;
-}
-drawSites("any");
+SITE_GROUPS.forEach(function(g){
+  var list=SITES.filter(function(r){return r.g===g[0]});
+  $("sites").append(el("div",{class:"sgroup"},el("h3",{text:g[1]}),el("p",{text:g[2]}),el("div",{class:"rows"},list.map(function(r){return rowEl(r)}))));
+});
+$("c-sites").textContent=SITES.length;
 
 STATS.forEach(function(s){$("stats").append(el("div",{class:"stat"},el("div",{class:"big",text:s.big}),el("b",{text:s.t}),el("small",{text:s.s})))});
 HOL.forEach(function(h){$("hol").append(el("span",{text:h}))});
@@ -739,7 +754,7 @@ window.addEventListener("hashchange",route);route();
 /* search across everything */
 var INDEX=[];
 NORMS.forEach(function(o){INDEX.push({kind:"Norm "+o.n,text:o.t+" "+o.w+" "+(o.ex||[]).map(function(x){return x[1]}).join(" "),make:function(){return normItem(o)}})});
-function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")}
+function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")+(r.g?" "+SITE_GROUPS.filter(function(g){return g[0]===r.g})[0].slice(1).join(" "):"")}
 [[MEET,"Regular meeting"],[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
