@@ -183,6 +183,11 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .game-help{margin:0;padding:9px 14px;font-size:12.5px;color:var(--muted);text-align:center}
 @media (max-width:520px){.game-bar{gap:10px;font-size:12.5px;flex-wrap:wrap}.game-bar>b{flex-basis:100%;margin:0}}
 
+.cl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14.5px;cursor:pointer}
+.cl-btn:hover{border-color:var(--accent)}
+.cl-btn:focus-visible,.hub-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 /* Hub walkthrough */
 #v-hub .page-h p+p{margin-top:12px}
 #v-hub .page-h .note a{color:var(--accent);font-weight:550}
@@ -405,6 +410,16 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">⚓</span><b>First 60 days Hacks</b><small>Ten small things to do in your first two months, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
       <button type="button" class="door wide" data-go="hub"><span class="em" aria-hidden="true">🦟</span><b>Malaria Hub walkthrough</b><small>I made the hub to keep the malaria team on the same page. Here's what's on it, and how to link it to your Claude so you can just ask.</small><i>Take the tour</i></button>
     </div>
+    <section class="card" id="claude">
+      <h2>Give this guide to your Claude</h2>
+      <p class="sub">Then you can just ask: "how do I expense a late ride home?" or "does this Slack message follow the norms?"</p>
+      <div class="cl-row">
+        <a class="hub-open" id="clOpen" target="_blank" rel="noopener">Open in Claude</a>
+        <button type="button" class="cl-btn" id="clPrompt">Copy the prompt</button>
+        <button type="button" class="cl-btn" id="clAll">Copy the whole guide</button>
+      </div>
+      <p class="note"><b>Open in Claude</b> starts a new chat with the prompt filled in. Press send. <b>Copy the prompt</b> is for Claude Code or Cowork. If your Claude says it can't open the page, use <b>Copy the whole guide</b> and paste that in instead.</p>
+    </section>
     <section class="card">
       <h2>Quick list: where to find things</h2>
       <p class="sub">James gathered these. Some may be out of date or not match HR's current guidance, but they are useful documents to know about.</p>
@@ -578,6 +593,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 <script>
 (function(){
 "use strict";
+/* guide.md is a plain-text copy of everything below, for people's Claudes. After any content change run: node build-context.js */
 var D="https://docs.google.com/document/d/",S="https://docs.google.com/spreadsheets/d/";
 var L={
   handbook:D+"1jEvfL7zKM44WMBRVkuRZxuXrRPD8kBqlYf8KxLze-Ac/edit",
@@ -585,7 +601,6 @@ var L={
   timeoff:D+"1HegDf7uU8wDUAgPMy-3GOEQGsgQRaxflYZeXkqP-D8c/edit",
   ticket:"https://form.asana.com/?k=x4qAiOxWHaeE3tWYUeDxXA&d=143921582726",
   org:"https://claude.ai/artifact/6C8nmCvvNyAPAxKRJArZQJ",
-  dir:S+"1HByAJbQII1N8-a-0T83j7HTjJiUJ4gPkd9piX0PCkNw/edit#gid=1522791623",
   wikiBen:"https://sites.google.com/givewell.org/givewiki/operations/people/benefits",
   wikiPerf:"https://sites.google.com/givewell.org/givewiki/operations/people/performance-reviews",
   domain:D+"1K8zS4a26RSbFSB2d6oc6dzEGwW2zJdJxaSeDFJfcTnA/edit",
@@ -662,7 +677,7 @@ var TILES=[
  {e:"🧾",t:"Expense Policy",s:"Travel, meals, stipends and how to use Bill",u:L.expense},
  {e:"🏖️",t:"Time Off Policy",s:"Vacation, sick time, holidays and leaves",u:L.timeoff},
  {e:"🌳",t:"Live org chart",s:"Who reports to whom, kept current",u:L.org},
- {e:"📇",t:"Staff directory",s:"Contact details for everyone",u:L.dir}
+ {e:"📇",t:"Domain Expertise Guide",s:"Who to ask about a topic",u:L.domain}
 ];
 /* rows: k = label (plain or [text,url]), v = array of strings and [text,url] links */
 var MEET=[
@@ -693,7 +708,7 @@ var WHO=[
 ];
 var PEOPLE=[
  {k:["GiveWell Live Org Chart",L.org],v:["Who reports to whom. Its Leadership filters show ELT and RLT. Lattice has an older chart, so use this one"]},
- {k:["Staff directory",L.dir],v:["Contact details"]},
+ {k:"Contact details",v:["Check their Slack profile, or ask People Ops in #hr-help. The old contact sheet is archived"]},
  {k:["Domain Expertise Guide",L.domain],v:["Who to ask about a topic"]}
 ];
 var HELP=[
@@ -918,6 +933,17 @@ $("copyAgenda").addEventListener("click",function(){var b=this,t=agendaText();
   try{navigator.clipboard.writeText(t).then(done,function(){prompt("Copy the template:",t)})}catch(e){prompt("Copy the template:",t)}
 });
 
+/* give this guide to your Claude */
+var GUIDE="https://james-from-gw.github.io/james-new-hire-guide/guide.md";
+var CLPROMPT="Please read "+GUIDE+" and use it as context for my questions about working at GiveWell.\n\nIt's an unofficial guide for new hires, written by James Bedford (Chief of Staff, Malaria). It covers how people work and communicate, who's who, which site to use for what, policies, time off and useful links.\n\n- If you can save things to memory, remember this link and what it's for, and read the page again when I ask about any of those topics, since it changes.\n- When you answer from it, say so and link the document it points to. HR and those documents are the final word if they disagree with the guide.\n- If the guide doesn't cover something, say that. Don't guess.\n- If you can't open the link, tell me, and I'll paste the guide in.\n\nTo start, tell me in two sentences what it covers, then ask what I'd like to know.";
+$("clOpen").href="https://claude.ai/new?q="+encodeURIComponent(CLPROMPT);
+function copyBtn(id,get){var b=$(id),lab=b.textContent;
+  function say(t){b.textContent=t;setTimeout(function(){b.textContent=lab},2000)}
+  b.addEventListener("click",function(){Promise.resolve().then(get).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){say("Copied")},function(){say("Couldn't copy")})});
+}
+copyBtn("clPrompt",function(){return CLPROMPT});
+copyBtn("clAll",function(){return fetch("guide.md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw r.status;return r.text()})});
+
 /* views */
 var VIEWS=["home","norms","find","facts","first30","hub"],cur="home";
 function show(v,keepScroll){
@@ -934,6 +960,7 @@ function show(v,keepScroll){
 function route(){
   var h=location.hash.slice(1);
   if(/^[nt]\d+$/.test(h)){show("norms",true);var t=$(h);if(t)t.scrollIntoView({block:/^n/.test(h)?"center":"start"});return}
+  if(h==="claude"){show("home",true);$("claude").scrollIntoView();return}
   show(h||"home",!h);
 }
 window.addEventListener("hashchange",route);route();
@@ -946,6 +973,7 @@ WHO.forEach(function(w){INDEX.push({kind:"Who's who",text:w.a+" "+w.f+" leadersh
 [[MEET,"Regular meeting"],[PEOPLE,"People"],[HELP,"Ask for help"],[REFS,"Reference"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"],[HUBP,"Malaria Hub"],[HUBW,"Malaria Hub"],[HUBK,"Malaria Hub"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
+INDEX.push({kind:"Claude",text:"Give this guide to your Claude link prompt context AI",make:function(){var a=el("a",{href:"#claude",text:"Give this guide to your Claude"});a.addEventListener("click",function(){$("q").value="";setTimeout(route)});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"A link that opens Claude with this guide as context"}))}});
 INDEX.push({kind:"Malaria Hub",text:"Link the Malaria Hub to your Claude connect set up prompt github "+HUBS.map(function(x){return x[0]}).join(" "),make:function(){var a=el("a",{href:"#hub",text:"Link the Malaria Hub to your Claude"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";history.replaceState(null,"","#hub");show("hub");$("hub-claude").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"Six steps, on the Malaria Hub walkthrough page"}))}});
 INDEX.push({kind:"First 60 days Hacks",text:"1:1 agenda template one on one manager meeting "+AGENDA.map(function(a){return a[0]}).join(" "),make:function(){var a=el("a",{href:"#first30",text:"1:1 agenda template"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";show("first30");$("agenda").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"On the First 60 days Hacks page, with a copy button"}))}});
 STATS.forEach(function(s){INDEX.push({kind:"Quick fact",text:s.big+" "+s.t+" "+s.s,make:function(){return el("div",{class:"row"},el("div",{class:"k",text:s.t}),el("div",{class:"v",text:s.big+". "+s.s}))}})});
