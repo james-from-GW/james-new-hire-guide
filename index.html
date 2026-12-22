@@ -162,6 +162,24 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .gplay{margin-top:6px;border:0;border-radius:999px;padding:10px 26px;background:#fff;color:#0c2340;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .gplay:hover{transform:translateY(-1px)}
 .gplay:focus-visible,.gclose:focus-visible{outline:2px solid #74c5f4;outline-offset:2px}
+.gmore{display:flex;gap:18px}
+.glink{border:0;background:none;color:#fff;font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.glink:focus-visible,.lb-btn:focus-visible{outline:2px solid #74c5f4;outline-offset:2px}
+.game [hidden]{display:none}
+.lb{padding:18px 20px;max-height:calc(100vh - 110px);overflow-y:auto;font-size:14.5px}
+.lb h3{margin:0 0 6px;font-size:18px}
+.lb ol{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.lb li span:first-child{color:var(--muted)}
+.lb li .who{overflow-wrap:anywhere;font-weight:600}.lb li .who small{font-weight:400;color:var(--muted);margin-left:6px}
+.lb li b{font-variant-numeric:tabular-nums}
+.lb-msg{margin:10px 0;color:var(--muted)}.lb-msg:empty{display:none}
+.lb-row{display:flex;gap:10px;margin-top:14px}
+.lb-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:650;font-size:14px;cursor:pointer}
+.lb-btn.main{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.lb-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;margin-bottom:18px;border-radius:14px;background:var(--accent-soft)}
+.lb-form input{flex:1 1 160px;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.lb-form p{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
 .game-help{margin:0;padding:9px 14px;font-size:12.5px;color:var(--muted);text-align:center}
 @media (max-width:520px){.game-bar{gap:10px;font-size:12.5px;flex-wrap:wrap}.game-bar>b{flex-basis:100%;margin:0}}
 
@@ -452,9 +470,25 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
         <h3 id="gHead">Whale Dive</h3>
         <p id="gText">Eat krill, dodge jellyfish and plastic bags, and surface to breathe before you run out of air.</p>
         <button type="button" class="gplay" id="gPlay">Dive in</button>
+        <div class="gmore">
+          <button type="button" class="glink" id="gSubmit" hidden>Submit score</button>
+          <button type="button" class="glink" id="gBoard">Leaderboard</button>
+        </div>
       </div>
     </div>
-    <p class="game-help">Steer with your mouse or finger, or use the up and down arrow keys. Esc closes.</p>
+    <div class="lb" id="lb" hidden>
+      <form class="lb-form" id="lbForm" hidden>
+        <label for="lbName">Submit <b id="lbScore">0</b> as</label>
+        <input id="lbName" maxlength="24" autocomplete="off" placeholder="Name or nickname" required>
+        <button type="submit" class="lb-btn main">Continue to GitHub</button>
+        <p>GitHub opens with your score filled in: press <b>Create</b> there to post it. You need a GitHub account. The post is public, so anyone can see this name and your GitHub username.</p>
+      </form>
+      <h3>Top whales</h3>
+      <ol id="lbList"></ol>
+      <p class="lb-msg" id="lbMsg" role="status"></p>
+      <div class="lb-row"><button type="button" class="lb-btn" id="lbBack">Back to the game</button><button type="button" class="lb-btn" id="lbRefresh">Refresh</button></div>
+    </div>
+    <p class="game-help" id="gHelp">Steer with your mouse or finger, or use the up and down arrow keys. Esc closes.</p>
   </div>
 </div>
 
@@ -781,7 +815,7 @@ $("q").addEventListener("input",function(){
 var box=$("game"),cv=$("gCanvas"),logo=$("logoBtn");
 if(!box||!cv||!cv.getContext||!logo)return;
 var ctx=cv.getContext("2d"),W=960,H=540,SURF=58,BREATH=120,WX=210;
-var BK="nhg-whale-best",best=0;
+var BK="nhg-whale-best-2",best=0;
 try{best=+localStorage.getItem(BK)||0}catch(e){}
 var mode="idle",raf=0,last=0,clock=0,lastFocus=null,keys={},pointerY=null,S=null;
 var ents=[],parts=[],bubs=[],rays=[],rocks=[];
@@ -810,7 +844,7 @@ function spawnKrill(){
   for(var k=0;k<n;k++)ents.push({k:"krill",x:W+30+k*28,y:by+Math.sin(k*.9)*18,r:10,ph:rnd(0,6)});
 }
 function spawn(kind){
-  var aimed=Math.random()<.55,y;
+  var aimed=Math.random()<Math.min(.8,.5+S.lvl*.04),y;
   if(kind==="jelly"){y=aimed?S.wy+rnd(-50,50):rnd(BREATH+10,H-80);y=clamp(y,BREATH+10,H-60);
     ents.push({k:"jelly",x:W+40,y:y,r:25,vx:-S.speed*.7,ph:rnd(0,6)})}
   else{y=aimed?S.wy+rnd(-40,40):rnd(80,H-70);y=clamp(y,78,H-60);
@@ -822,19 +856,19 @@ function hit(){
   if(S.lives<=0)gameOver();
 }
 function gameOver(){
-  mode="over";
+  mode="over";S.toast=0;S.hint=0;
   var sc=Math.floor(S.score),isBest=sc>best;
   if(isBest){best=sc;try{localStorage.setItem(BK,String(best))}catch(e){}}
   setHud();
   $("gHead").textContent=isBest&&sc>0?"New best: "+sc+"!":"Game over";
   var msg=sc<60?"A gentle first dive.":sc<180?"Nice swimming!":sc<350?"Strong flukes. Pod leader material.":"Legendary. The whole pod is talking about you.";
   $("gText").textContent="You scored "+sc+" and ate "+S.krill+" krill. "+msg;
-  $("gPlay").textContent="Dive again";$("gPanel").hidden=false;$("gPlay").focus();
+  $("gPlay").textContent="Dive again";$("gSubmit").hidden=sc<1;$("gPanel").hidden=false;$("gPlay").focus();
 }
 
 function update(dt){
-  S.t+=dt;S.speed=210+Math.min(300,S.t*5.5);
-  var nl=1+Math.floor(S.t/20);if(nl>S.lvl){S.lvl=nl;toast("Level "+nl)}
+  S.t+=dt;S.speed=240+Math.min(440,S.t*11)+Math.max(0,S.t-40)*2;
+  var nl=1+Math.floor(S.t/10);if(nl>S.lvl){S.lvl=nl;toast("Level "+nl)}
   var up=keys.ArrowUp||keys.w||keys.W,dn=keys.ArrowDown||keys.s||keys.S;
   if(up||dn){S.ty+=((dn?1:0)-(up?1:0))*430*dt;pointerY=null}
   else if(pointerY!=null)S.ty=pointerY;
@@ -844,21 +878,21 @@ function update(dt){
   if(S.inv>0)S.inv-=dt;if(S.shake>0)S.shake-=dt;if(S.toast>0)S.toast-=dt;if(S.hint>0)S.hint-=dt;
   S.score+=dt*2;
   S.kt-=dt;if(S.kt<=0){spawnKrill();S.kt=rnd(1,1.8)}
-  S.jt-=dt;if(S.jt<=0){spawn("jelly");S.jt=Math.max(.75,2.1-S.lvl*.14)+rnd(0,.6)}
-  S.bt-=dt;if(S.bt<=0){spawn("bag");S.bt=Math.max(1.6,3.4-S.lvl*.2)+rnd(0,1)}
+  S.jt-=dt;if(S.jt<=0){spawn("jelly");S.jt=Math.max(.38,1.6-S.lvl*.23)+rnd(0,Math.max(.2,.6-S.lvl*.05))}
+  S.bt-=dt;if(S.bt<=0){spawn("bag");S.bt=Math.max(.65,2.7-S.lvl*.35)+rnd(0,Math.max(.3,1-S.lvl*.08))}
   // breathing
   if(S.wy<BREATH){
     S.o2=Math.min(100,S.o2+55*dt);S.spout-=dt;
     if(S.spout<=0){S.spout=.09;for(var k=0;k<3;k++)parts.push({x:WX+26,y:S.wy-24,vx:rnd(-25,25),vy:rnd(-260,-170),life:.8,max:.8,r:rnd(2,4),k:"s",c:"#fff"})}
   }else{
-    S.o2-=5.2*dt;
+    S.o2-=Math.min(11,4.8+S.lvl*.7)*dt;
     if(S.o2<=0){S.o2=55;S.lives--;S.inv=1.5;setHud();toast("Out of air!");if(S.lives<=0){gameOver();return}}
   }
   // entities
   for(var j=ents.length-1;j>=0;j--){
     var e=ents[j];e.ph+=dt*3;
     if(e.k==="krill"){e.x-=S.speed*dt}
-    else{e.x+=e.vx*dt;e.y+=Math.sin(e.ph)*(e.k==="jelly"?26:14)*dt}
+    else{e.x+=e.vx*dt;e.y+=Math.sin(e.ph)*(e.k==="jelly"?26+Math.min(90,(S.lvl-1)*15):14)*dt}
     if(e.x<-70){ents.splice(j,1);continue}
     var h1=Math.hypot(e.x-(WX+24),e.y-S.wy),h2=Math.hypot(e.x-(WX-8),e.y-S.wy);
     if(h1<e.r+18||h2<e.r+22){
@@ -980,9 +1014,56 @@ function openGame(){
   mode="idle";S=null;ents=[];parts=[];setHud();
   $("gHead").textContent="Whale Dive";$("gPlay").textContent="Dive in";
   $("gText").textContent="Eat krill, dodge jellyfish and plastic bags, and surface to breathe before you run out of air.";
+  $("gSubmit").hidden=true;boardView(false);
   $("gPanel").hidden=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   $("gPlay").focus();
 }
+/* Leaderboard. Each score is a public GitHub issue on this repo, titled
+   "Whale Dive score: 123 by Name". The page reads the open ones, so closing an
+   issue takes that score off the board. */
+var REPO="james-from-GW/james-new-hire-guide",NK="nhg-whale-name",TITLE=/^Whale Dive score: (\d{1,5}) by (.{1,24})$/,lbReq=0,awaiting=false;
+function boardView(on,submit){
+  $("lb").hidden=!on;document.querySelector(".game-stage").hidden=on;$("gHelp").hidden=on;
+  if(!on)return;
+  $("lbForm").hidden=!submit;
+  if(submit){$("lbScore").textContent=Math.floor(S.score);try{$("lbName").value=localStorage.getItem(NK)||""}catch(e){}$("lbName").focus()}
+  else $("lbBack").focus();
+  loadBoard();
+}
+function topScores(issues){
+  var by={};
+  issues.forEach(function(x){
+    var m=!x.pull_request&&x.user&&TITLE.exec(x.title);if(!m)return;
+    var u=x.user.login,n=+m[1];if(!by[u]||n>by[u].n)by[u]={n:n,name:m[2],u:u};
+  });
+  return Object.keys(by).map(function(u){return by[u]}).sort(function(a,b){return b.n-a.n}).slice(0,10);
+}
+function loadBoard(){
+  var id=++lbReq,all=[];$("lbMsg").textContent="Loading scores...";
+  function page(n){
+    return fetch("https://api.github.com/repos/"+REPO+"/issues?state=open&per_page=100&page="+n,{cache:"no-cache"}).then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(a){all=all.concat(a);return a.length===100&&n<5?page(n+1):all});
+  }
+  page(1).then(function(a){
+    if(id!==lbReq)return;
+    var top=topScores(a);$("lbList").textContent="";
+    top.forEach(function(t,i){$("lbList").append(el("li",null,el("span",{text:["\ud83e\udd47","\ud83e\udd48","\ud83e\udd49"][i]||String(i+1)}),el("span",{class:"who"},t.name,el("small",{text:"@"+t.u})),el("b",{text:String(t.n)})))});
+    $("lbMsg").textContent=top.length?"":"No scores yet. Be the first whale on the board.";
+  }).catch(function(){if(id===lbReq)$("lbMsg").textContent="Couldn't load the scores from GitHub. Wait a few minutes, then press Refresh."});
+}
+$("gBoard").addEventListener("click",function(){boardView(true,false)});
+$("gSubmit").addEventListener("click",function(){boardView(true,true)});
+$("lbBack").addEventListener("click",function(){boardView(false);$("gPlay").focus()});
+$("lbRefresh").addEventListener("click",loadBoard);
+$("lbForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("lbName").value.replace(/\s+/g," ").replace(/@/g,"").trim();if(!name){$("lbName").value="";$("lbName").focus();return}
+  try{localStorage.setItem(NK,name)}catch(x){}
+  var body="Krill eaten: "+S.krill+"\nLevel reached: "+S.lvl+"\n\nPress Create to post this score. Please leave the title as it is: the leaderboard reads it. This post is public.";
+  window.open("https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent("Whale Dive score: "+Math.floor(S.score)+" by "+name)+"&body="+encodeURIComponent(body),"_blank","noopener");
+  awaiting=true;$("lbForm").hidden=true;$("lbBack").focus();$("lbMsg").textContent="Press Create on GitHub, then come back here. New scores can take a minute to show.";
+});
+window.addEventListener("focus",function(){if(awaiting&&!$("lb").hidden){awaiting=false;loadBoard()}});
 function closeGame(){
   box.hidden=true;document.body.style.overflow="";cancelAnimationFrame(raf);raf=0;mode="idle";keys={};
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
@@ -997,8 +1078,9 @@ cv.addEventListener("pointerdown",function(e){setPointer(e);try{cv.setPointerCap
 document.addEventListener("keydown",function(e){
   if(box.hidden)return;
   if(e.key==="Escape"){e.preventDefault();closeGame();return}
-  if(e.key==="Tab"){var f=[$("gClose")];if(!$("gPanel").hidden)f.push($("gPlay"));
+  if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("button,input"),function(b){return b.offsetParent});
     var idx=f.indexOf(document.activeElement);e.preventDefault();f[(idx+(e.shiftKey?-1:1)+f.length)%f.length].focus();return}
+  if(mode!=="play")return;
   if(["ArrowUp","ArrowDown"," "].indexOf(e.key)>-1)e.preventDefault();
   keys[e.key]=true;
 });
