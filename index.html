@@ -9,20 +9,20 @@
 <style>
 :root{
   --bg:#ffffff;--panel:#ffffff;--soft:#f5f5f4;--ink:#1c1917;--muted:#6b6560;--line:#e7e5e4;
-  --accent:#2f5fd0;--accent-soft:#eaf0fd;--good:#0f9d6b;--good-soft:#e6f6ef;--bad:#c2410c;--bad-soft:#fdeee6;
-  --gold:#b7791f;--gold-soft:#fdf5e3;--navy:#17224d;color-scheme:light;
+  --accent:#1668a8;--accent-soft:#e5f2fb;--sea-top:#c8ecfb;--sea-bot:#6fbde8;--whale:#2e6fb3;--whale-belly:#e7f5fd;--good:#0f9d6b;--good-soft:#e6f6ef;--bad:#c2410c;--bad-soft:#fdeee6;
+  --gold:#b7791f;--gold-soft:#fdf5e3;--navy:#0c2340;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#161514;--panel:#1d1c1b;--soft:#232120;--ink:#f5f5f4;--muted:#a8a29e;--line:#34312f;
-    --accent:#8aa8ff;--accent-soft:#1f2740;--good:#3fd699;--good-soft:#14291f;--bad:#fb923c;--bad-soft:#2e1c10;
-    --gold:#f0c04a;--gold-soft:#2b2210;--navy:#17224d;color-scheme:dark;
+    --accent:#74c5f4;--accent-soft:#12303f;--sea-top:#1a5f84;--sea-bot:#0b2a45;--whale:#8bd0f7;--whale-belly:#e7f5fd;--good:#3fd699;--good-soft:#14291f;--bad:#fb923c;--bad-soft:#2e1c10;
+    --gold:#f0c04a;--gold-soft:#2b2210;--navy:#0c2340;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#161514;--panel:#1d1c1b;--soft:#232120;--ink:#f5f5f4;--muted:#a8a29e;--line:#34312f;
-  --accent:#8aa8ff;--accent-soft:#1f2740;--good:#3fd699;--good-soft:#14291f;--bad:#fb923c;--bad-soft:#2e1c10;
-  --gold:#f0c04a;--gold-soft:#2b2210;--navy:#17224d;color-scheme:dark;
+  --accent:#74c5f4;--accent-soft:#12303f;--sea-top:#1a5f84;--sea-bot:#0b2a45;--whale:#8bd0f7;--whale-belly:#e7f5fd;--good:#3fd699;--good-soft:#14291f;--bad:#fb923c;--bad-soft:#2e1c10;
+  --gold:#f0c04a;--gold-soft:#2b2210;--navy:#0c2340;color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-weight:750;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.brand:hover{text-decoration:none}
+.brand a:hover{text-decoration:none}
 .brand img{border-radius:8px;display:block}
 nav{order:3;display:flex;gap:2px;flex-wrap:wrap;padding:3px;background:var(--soft);border-radius:999px;margin-right:auto}
 .top-in:after{content:"";order:2;flex-basis:100%;height:0;margin-top:-14px}
@@ -116,6 +116,54 @@ html,body{overflow-x:clip}
 @keyframes stamp-ring{0%{opacity:.6;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
 @keyframes stamp-splat{0%{opacity:0;transform:scale(.6)}25%{opacity:.75;transform:scale(1)}100%{opacity:.35;transform:scale(1.05)}}
 @keyframes stamp-shake{0%,100%{transform:none}15%{transform:translate(-3px,2px)}30%{transform:translate(3px,-1px)}45%{transform:translate(-2px,1px)}60%{transform:translate(1px,0)}}
+
+/* Ocean theme */
+.brand{gap:8px}
+.logo-btn{border:0;background:none;padding:0;cursor:pointer;border-radius:9px;line-height:0;transition:transform .2s;animation:logo-hint 11s ease-in-out 4s infinite}
+.logo-btn:hover{transform:rotate(-9deg) scale(1.1)}
+.logo-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes logo-hint{0%,92%,100%{transform:none}94%{transform:rotate(-12deg)}96%{transform:rotate(8deg)}98%{transform:rotate(-5deg)}}
+.top{overflow:visible}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M0 0v3Q6 8 12 3T24 3T36 3T48 3V0z' fill='%2354b4e8' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x;background-size:48px 8px;animation:tide 6s linear infinite}
+@keyframes tide{to{background-position-x:48px}}
+.sea{position:relative;height:118px;margin:2px 0 18px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--sea-top),var(--sea-bot));border:1px solid var(--line)}
+.sea .w{position:absolute;left:0;right:0;height:60px;background-repeat:repeat-x;background-size:600px 60px;animation:wave 16s linear infinite}
+.sea .w1{bottom:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cpath d='M0 30Q75 4 150 30T300 30T450 30T600 30V60H0Z' fill='%23ffffff' fill-opacity='.22'/%3E%3C/svg%3E")}
+.sea .w2{bottom:18px;animation-duration:11s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cpath d='M0 30Q75 4 150 30T300 30T450 30T600 30V60H0Z' fill='%23ffffff' fill-opacity='.32'/%3E%3C/svg%3E")}
+.sea .w3{bottom:-14px;animation-duration:8s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cpath d='M0 30Q75 4 150 30T300 30T450 30T600 30V60H0Z' fill='%23ffffff' fill-opacity='.62'/%3E%3C/svg%3E")}
+@keyframes wave{to{background-position-x:-600px}}
+.sea-whale{position:absolute;left:-130px;bottom:34px;width:112px;animation:swim 32s linear 1.2s infinite}
+.sea-whale svg{display:block;animation:bob 3.2s ease-in-out infinite}
+.sea-whale .wh-b{fill:var(--whale)}.sea-whale .wh-t{fill:color-mix(in srgb,var(--whale) 78%,#000)}.sea-whale .wh-l{fill:var(--whale-belly)}
+@keyframes swim{from{left:-130px}to{left:calc(100% + 24px)}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.sea .b{position:absolute;bottom:-12px;left:var(--l);width:var(--s);height:var(--s);border:1.5px solid rgba(255,255,255,.75);border-radius:50%;opacity:0;animation:rise var(--t) ease-in var(--d) infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-140px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sea-whale{left:42%}}
+footer .psst{margin-top:10px}
+footer:before{content:"";display:block;height:30px;margin-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'%3E%3Cpath d='M0 18Q15 4 30 18T60 18T90 18T120 18V30H0Z' fill='%2354b4e8' fill-opacity='.22'/%3E%3C/svg%3E") repeat-x;background-size:120px 30px;animation:tide2 14s linear infinite}
+@keyframes tide2{to{background-position-x:120px}}
+
+/* Whale Dive game */
+.game{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:14px;background:rgba(4,18,38,.74);backdrop-filter:blur(4px)}
+.game-box{width:min(960px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.game-bar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.game-bar>b{font-size:15px;letter-spacing:-.01em;margin-right:auto}
+.gstat{color:var(--muted);white-space:nowrap}.gstat b{color:var(--ink);font-variant-numeric:tabular-nums}
+#gLives{color:#e5484d;letter-spacing:2px}
+.gclose{border:1px solid var(--line);background:var(--soft);border-radius:999px;width:30px;height:30px;cursor:pointer;line-height:1}
+.gclose:hover{border-color:var(--accent);color:var(--accent)}
+.game-stage{position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#0a2a58}
+.game-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.gpanel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center;color:#fff;background:rgba(6,26,56,.58)}
+.gpanel[hidden]{display:none}
+.gpanel h3{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:-.02em}
+.gpanel p{margin:0;max-width:44ch;font-size:clamp(13px,1.8vw,16px);opacity:.92}
+.gplay{margin-top:6px;border:0;border-radius:999px;padding:10px 26px;background:#fff;color:#0c2340;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.gplay:hover{transform:translateY(-1px)}
+.gplay:focus-visible,.gclose:focus-visible{outline:2px solid #74c5f4;outline-offset:2px}
+.game-help{margin:0;padding:9px 14px;font-size:12.5px;color:var(--muted);text-align:center}
+@media (max-width:520px){.game-bar{gap:10px;font-size:12.5px;flex-wrap:wrap}.game-bar>b{flex-basis:100%;margin:0}}
 
 /* Home doors */
 .doors{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
@@ -248,7 +296,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#home"><img src="logo.svg" alt="" width="30" height="30"><span>New GiveWhales Guide</span></a>
+    <div class="brand"><button type="button" class="logo-btn" id="logoBtn" aria-haspopup="dialog" aria-label="Play Whale Dive, a little whale game" title="Psst, click the whale"><img src="logo.svg" alt="" width="30" height="30"></button><a class="brand-name" href="#home">New GiveWhales Guide</a></div>
     <nav aria-label="Pages">
       <button type="button" data-go="home">Home</button>
       <button type="button" data-go="norms">New hires guide</button>
@@ -277,6 +325,12 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
     <div class="page-h">
       <h1 class="stamped">New GiveWhales Guide <span class="stamp" title="Not an official GiveWell or HR document">Unofficial</span></h1>
     </div>
+    <div class="sea" aria-hidden="true">
+      <div class="w w1"></div><div class="w w2"></div>
+      <div class="sea-whale"><svg viewBox="-100 -40 170 80" width="112" aria-hidden="true" focusable="false"><defs><clipPath id="whc"><path d="M56 8C58-18 30-34-4-30-30-27-48-12-52 0-48 14-26 28 6 30 34 31 54 24 56 8Z"/></clipPath></defs><path class="wh-t" d="M-40-6Q-62-8-72-18Q-88-34-96-30Q-86-14-80-6Q-90 2-94 14Q-72 6-60 4Q-48 8-38 8Z"/><path class="wh-b" d="M56 8C58-18 30-34-4-30-30-27-48-12-52 0-48 14-26 28 6 30 34 31 54 24 56 8Z"/><g clip-path="url(#whc)"><path class="wh-l" d="M60 10C30 12-10 8-56 2V40H60Z"/></g><ellipse class="wh-t" cx="10" cy="22" rx="6" ry="14" transform="rotate(28 10 22)"/><circle cx="34" cy="-2" r="3.2" fill="#0b2a55"/><circle cx="35" cy="-3" r="1.1" fill="#fff"/><path d="M38 6a10 10 0 0 0 9 3" fill="none" stroke="#0b2a55" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="w w3"></div>
+      <i class="b" style="--l:6%;--s:7px;--t:7s;--d:0s"></i><i class="b" style="--l:17%;--s:11px;--t:9s;--d:2.2s"></i><i class="b" style="--l:29%;--s:6px;--t:6s;--d:4s"></i><i class="b" style="--l:41%;--s:9px;--t:8s;--d:1s"></i><i class="b" style="--l:53%;--s:12px;--t:10s;--d:3.4s"></i><i class="b" style="--l:64%;--s:6px;--t:7s;--d:5.5s"></i><i class="b" style="--l:76%;--s:10px;--t:9s;--d:.6s"></i><i class="b" style="--l:88%;--s:7px;--t:8s;--d:2.8s"></i><i class="b" style="--l:95%;--s:5px;--t:6s;--d:4.6s"></i>
+    </div>
     <div class="letter home-letter">
         <p>Hi! 👋 I'm James, the Chief of Staff for Malaria at GiveWell. I'm writing this ~eight weeks after I was hired, and I'm still learning GiveWell's culture.</p>
         <p>I think there are lots of implicit norms, ways of working, and ways of communicating at GiveWell that might not be familiar/customory/obvious to everyone coming to GiveWell. From what I've learnt since joining and how I've seen new hires succeed in GiveWell's culture, this is a list of practices that help me get the best results from the team.</p>
@@ -285,10 +339,10 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <div class="sig"><span class="av">JB</span><span>James Bedford, Chief of Staff, Malaria</span></div>
     </div>
     <div class="doors">
-      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🤝</span><b>New hires guide</b><small>A bunch of norms or actions I think I learned that help you fit well with GiveWell work culture.</small><i>Read the guide</i></button>
+      <button type="button" class="door" data-go="norms"><span class="em" aria-hidden="true">🐋</span><b>New hires guide</b><small>A bunch of norms or actions I think I learned that help you fit well with GiveWell work culture.</small><i>Read the guide</i></button>
       <button type="button" class="door" data-go="find"><span class="em" aria-hidden="true">🧭</span><b>Where to find things</b><small>Useful documents and sites James gathered: policies, payroll, benefits, tickets.</small><i>See the full list</i></button>
-      <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">💡</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
-      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">✅</span><b>First 60 days Hacks</b><small>Ten small things to do in your first two months, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
+      <button type="button" class="door" data-go="facts"><span class="em" aria-hidden="true">🐚</span><b>Quick facts that James learned</b><small>Pay dates, time off, holidays, late rides and meals, in one place.</small><i>See the facts</i></button>
+      <button type="button" class="door" data-go="first30"><span class="em" aria-hidden="true">⚓</span><b>First 60 days Hacks</b><small>Ten small things to do in your first two months, as a checklist you can tick, plus a 1:1 agenda template.</small><i>Open the checklist</i></button>
     </div>
     <section class="card">
       <h2>Quick list: where to find things</h2>
@@ -375,7 +429,29 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 <footer>
   <p>New GiveWhales Guide. A personal guide by James Bedford. Suggestions, not GiveWell policy.</p>
   <p>Linked documents keep their own Google sharing settings.</p>
+  <p class="psst">Psst: the whale in the top left is clickable. 🐋</p>
 </footer>
+
+<div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="gameTitle" hidden>
+  <div class="game-box">
+    <div class="game-bar">
+      <b id="gameTitle">🐋 Whale Dive</b>
+      <span class="gstat">Score <b id="gScore">0</b></span>
+      <span class="gstat">Best <b id="gBest">0</b></span>
+      <span class="gstat" id="gLives" aria-label="Lives left">❤❤❤</span>
+      <button type="button" class="gclose" id="gClose" aria-label="Close game">✕</button>
+    </div>
+    <div class="game-stage">
+      <canvas id="gCanvas" width="960" height="540" role="img" aria-label="Whale Dive game board"></canvas>
+      <div class="gpanel" id="gPanel">
+        <h3 id="gHead">Whale Dive</h3>
+        <p id="gText">Eat krill, dodge jellyfish and plastic bags, and surface to breathe before you run out of air.</p>
+        <button type="button" class="gplay" id="gPlay">Dive in</button>
+      </div>
+    </div>
+    <p class="game-help">Steer with your mouse or finger, or use the up and down arrow keys. Esc closes.</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -684,6 +760,236 @@ $("q").addEventListener("input",function(){
   if(norms.length)out.append(el("section",{class:"card"},el("h2",null,"Norms",el("span",{class:"count",text:String(norms.length)})),el("div",{class:"doc",style:"margin:0;max-width:none"},el("ol",{class:"norms"},norms.map(function(h){return h.make()})))));
   if(rest.length)out.append(el("section",{class:"card"},el("h2",null,"Where to find things",el("span",{class:"count",text:String(rest.length)})),el("div",{class:"rows"},rest.map(function(h){return h.make()}))));
 });
+
+/* Whale Dive: the logo mini game */
+(function(){
+var box=$("game"),cv=$("gCanvas"),logo=$("logoBtn");
+if(!box||!cv||!cv.getContext||!logo)return;
+var ctx=cv.getContext("2d"),W=960,H=540,SURF=58,BREATH=120,WX=210;
+var BK="nhg-whale-best",best=0;
+try{best=+localStorage.getItem(BK)||0}catch(e){}
+var mode="idle",raf=0,last=0,clock=0,lastFocus=null,keys={},pointerY=null,S=null;
+var ents=[],parts=[],bubs=[],rays=[],rocks=[];
+function rnd(a,b){return a+Math.random()*(b-a)}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+var i;
+for(i=0;i<30;i++)bubs.push({x:rnd(0,W),y:rnd(SURF,H),r:rnd(1.5,5),v:rnd(14,40)});
+for(i=0;i<5;i++)rays.push({x:rnd(0,W),w:rnd(50,110),p:rnd(0,6)});
+for(i=0;i<14;i++)rocks.push({x:i*80+rnd(0,40),h:rnd(14,46),w:rnd(40,80),c:Math.random()<.4});
+
+function setHud(){
+  $("gScore").textContent=S?Math.floor(S.score):0;
+  $("gBest").textContent=best;
+  var l=S?S.lives:3;$("gLives").textContent=new Array(l+1).join("\u2764")+new Array(4-l).join("\u2661");
+  $("gLives").setAttribute("aria-label",l+(l===1?" life left":" lives left"));
+}
+function newRun(){
+  S={t:0,score:0,krill:0,lives:3,o2:100,inv:0,speed:220,lvl:1,toast:0,toastTxt:"",kt:.4,jt:1.6,bt:3,wy:H/2,ty:H/2,ang:0,flap:0,shake:0,spout:0,hint:7};
+  ents=[];parts=[];setHud();
+}
+function toast(t){S.toast=1.8;S.toastTxt=t}
+function burst(x,y,n,kind,col){for(var k=0;k<n;k++)parts.push({x:x,y:y,vx:rnd(-90,90),vy:rnd(-130,30),life:rnd(.4,.9),max:.9,r:rnd(2,5),k:kind,c:col||"#fff"})}
+
+function spawnKrill(){
+  var by=rnd(BREATH+30,H-80),n=3+Math.floor(rnd(0,4));
+  for(var k=0;k<n;k++)ents.push({k:"krill",x:W+30+k*28,y:by+Math.sin(k*.9)*18,r:10,ph:rnd(0,6)});
+}
+function spawn(kind){
+  var aimed=Math.random()<.55,y;
+  if(kind==="jelly"){y=aimed?S.wy+rnd(-50,50):rnd(BREATH+10,H-80);y=clamp(y,BREATH+10,H-60);
+    ents.push({k:"jelly",x:W+40,y:y,r:25,vx:-S.speed*.7,ph:rnd(0,6)})}
+  else{y=aimed?S.wy+rnd(-40,40):rnd(80,H-70);y=clamp(y,78,H-60);
+    ents.push({k:"bag",x:W+40,y:y,r:22,vx:-S.speed*.55,ph:rnd(0,6)})}
+}
+function hit(){
+  if(S.inv>0)return;
+  S.lives--;S.inv=1.8;S.shake=.4;burst(WX+20,S.wy,12,"b");setHud();
+  if(S.lives<=0)gameOver();
+}
+function gameOver(){
+  mode="over";
+  var sc=Math.floor(S.score),isBest=sc>best;
+  if(isBest){best=sc;try{localStorage.setItem(BK,String(best))}catch(e){}}
+  setHud();
+  $("gHead").textContent=isBest&&sc>0?"New best: "+sc+"!":"Game over";
+  var msg=sc<60?"A gentle first dive.":sc<180?"Nice swimming!":sc<350?"Strong flukes. Pod leader material.":"Legendary. The whole pod is talking about you.";
+  $("gText").textContent="You scored "+sc+" and ate "+S.krill+" krill. "+msg;
+  $("gPlay").textContent="Dive again";$("gPanel").hidden=false;$("gPlay").focus();
+}
+
+function update(dt){
+  S.t+=dt;S.speed=210+Math.min(300,S.t*5.5);
+  var nl=1+Math.floor(S.t/20);if(nl>S.lvl){S.lvl=nl;toast("Level "+nl)}
+  var up=keys.ArrowUp||keys.w||keys.W,dn=keys.ArrowDown||keys.s||keys.S;
+  if(up||dn){S.ty+=((dn?1:0)-(up?1:0))*430*dt;pointerY=null}
+  else if(pointerY!=null)S.ty=pointerY;
+  S.ty=clamp(S.ty,SURF-12,H-48);
+  var dy=S.ty-S.wy;S.wy+=dy*Math.min(1,dt*7);S.ang=clamp(dy*.006,-.5,.5);
+  S.flap+=dt*(6+S.speed/60);
+  if(S.inv>0)S.inv-=dt;if(S.shake>0)S.shake-=dt;if(S.toast>0)S.toast-=dt;if(S.hint>0)S.hint-=dt;
+  S.score+=dt*2;
+  S.kt-=dt;if(S.kt<=0){spawnKrill();S.kt=rnd(1,1.8)}
+  S.jt-=dt;if(S.jt<=0){spawn("jelly");S.jt=Math.max(.75,2.1-S.lvl*.14)+rnd(0,.6)}
+  S.bt-=dt;if(S.bt<=0){spawn("bag");S.bt=Math.max(1.6,3.4-S.lvl*.2)+rnd(0,1)}
+  // breathing
+  if(S.wy<BREATH){
+    S.o2=Math.min(100,S.o2+55*dt);S.spout-=dt;
+    if(S.spout<=0){S.spout=.09;for(var k=0;k<3;k++)parts.push({x:WX+26,y:S.wy-24,vx:rnd(-25,25),vy:rnd(-260,-170),life:.8,max:.8,r:rnd(2,4),k:"s",c:"#fff"})}
+  }else{
+    S.o2-=5.2*dt;
+    if(S.o2<=0){S.o2=55;S.lives--;S.inv=1.5;setHud();toast("Out of air!");if(S.lives<=0){gameOver();return}}
+  }
+  // entities
+  for(var j=ents.length-1;j>=0;j--){
+    var e=ents[j];e.ph+=dt*3;
+    if(e.k==="krill"){e.x-=S.speed*dt}
+    else{e.x+=e.vx*dt;e.y+=Math.sin(e.ph)*(e.k==="jelly"?26:14)*dt}
+    if(e.x<-70){ents.splice(j,1);continue}
+    var h1=Math.hypot(e.x-(WX+24),e.y-S.wy),h2=Math.hypot(e.x-(WX-8),e.y-S.wy);
+    if(h1<e.r+18||h2<e.r+22){
+      if(e.k==="krill"){S.score+=10;S.krill++;burst(e.x,e.y,5,"k","#ffb27a");ents.splice(j,1);setHud()}
+      else{hit();if(mode!=="play")return;burst(e.x,e.y,6,"b")}
+    }
+  }
+  for(var q=parts.length-1;q>=0;q--){var p=parts[q];p.life-=dt;if(p.life<=0){parts.splice(q,1);continue}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.k==="s"?420:-30)*dt}
+  if(((S.t*10)|0)%3===0)setHud();
+}
+
+/* ---------- drawing ---------- */
+function ellipse(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,6.2832)}
+function drawBg(t,speed){
+  var sg=ctx.createLinearGradient(0,0,0,SURF);sg.addColorStop(0,"#9fdcf7");sg.addColorStop(1,"#e8f8ff");
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff6bd";ctx.beginPath();ctx.arc(842,22,15,0,6.3);ctx.fill();
+  var g=ctx.createLinearGradient(0,SURF,0,H);g.addColorStop(0,"#4cc2ef");g.addColorStop(.45,"#1f7dbd");g.addColorStop(1,"#0a2a58");
+  ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,SURF);
+  for(var x=0;x<=W;x+=12)ctx.lineTo(x,SURF+Math.sin(x/38+t*2)*3);
+  ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2;ctx.beginPath();
+  for(x=0;x<=W;x+=12){var yy=SURF+Math.sin(x/38+t*2)*3;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke();
+  rays.forEach(function(r){var sx=r.x+Math.sin(t*.4+r.p)*30;ctx.fillStyle="rgba(255,255,255,.07)";
+    ctx.beginPath();ctx.moveTo(sx,SURF);ctx.lineTo(sx+r.w,SURF);ctx.lineTo(sx+r.w*.2-60,H);ctx.lineTo(sx-r.w*.6-60,H);ctx.closePath();ctx.fill()});
+  bubs.forEach(function(b){b.y-=b.v*.016;b.x-=speed*.1*.016;if(b.y<SURF){b.y=H+5;b.x=rnd(0,W)}if(b.x<-6)b.x=W+6;
+    ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.3);ctx.stroke()});
+  var off=(t*speed*.35)%1120;
+  ctx.fillStyle="#08224a";ctx.beginPath();ctx.moveTo(0,H);
+  for(x=0;x<=W;x+=16)ctx.lineTo(x,H-22+Math.sin((x+off)/70)*9);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  rocks.forEach(function(r){var rx=((r.x-off)%1120+1120)%1120-80;
+    if(r.c){ctx.strokeStyle="#e0587a";ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(rx,H-16);ctx.lineTo(rx+4,H-16-r.h);ctx.moveTo(rx+4,H-16-r.h*.5);ctx.lineTo(rx+18,H-16-r.h*.9);ctx.stroke()}
+    else{ctx.fillStyle="#0e3262";ctx.beginPath();ctx.moveTo(rx,H-14);ctx.lineTo(rx+r.w*.4,H-14-r.h);ctx.lineTo(rx+r.w,H-14);ctx.closePath();ctx.fill()}});
+}
+function drawWhale(x,y,ang,flap,ghost){
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.scale(.82,.82);
+  if(ghost)ctx.globalAlpha=.35;
+  var f=Math.sin(flap);
+  ctx.fillStyle="#3d8fd1";ctx.beginPath();
+  ctx.moveTo(-40,-6);ctx.quadraticCurveTo(-62,-8+f*8,-72,-18+f*14);
+  ctx.quadraticCurveTo(-88,-34+f*18,-96,-30+f*18);ctx.quadraticCurveTo(-86,-14+f*16,-80,-6+f*14);
+  ctx.quadraticCurveTo(-90,2+f*16,-94,14+f*18);ctx.quadraticCurveTo(-72,6+f*12,-60,4+f*6);
+  ctx.quadraticCurveTo(-48,8,-38,8);ctx.closePath();ctx.fill();
+  var body=new Path2D("M56 8C58-18 30-34-4-30-30-27-48-12-52 0-48 14-26 28 6 30 34 31 54 24 56 8Z");
+  ctx.fillStyle="#58a8ea";ctx.fill(body);
+  ctx.save();ctx.clip(body);ctx.fillStyle="#d6ecfb";ctx.beginPath();ctx.moveTo(60,10);ctx.bezierCurveTo(30,12,-10,8,-56,2);ctx.lineTo(-56,40);ctx.lineTo(60,40);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(61,143,209,.35)";ctx.lineWidth=1.5;
+  for(var k=0;k<4;k++){ctx.beginPath();ctx.moveTo(38-k*15,14+k*.5);ctx.lineTo(34-k*15,32);ctx.stroke()}
+  ctx.restore();
+  ctx.fillStyle="#3d8fd1";ctx.save();ctx.translate(8,14);ctx.rotate(.5+Math.sin(flap+1)*.3);ellipse(0,10,6,16);ctx.fill();ctx.restore();
+  ctx.fillStyle="#0b2a55";ctx.beginPath();ctx.arc(34,-2,3.2,0,6.3);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(35,-3,1.1,0,6.3);ctx.fill();
+  ctx.strokeStyle="#0b2a55";ctx.lineWidth=1.6;ctx.lineCap="round";ctx.beginPath();ctx.arc(34,6,12,.2,1.1);ctx.stroke();
+  ctx.restore();
+}
+function drawEnt(e,t){
+  ctx.save();ctx.translate(e.x,e.y);
+  if(e.k==="krill"){
+    ctx.rotate(Math.sin(e.ph)*.25);ctx.fillStyle="#ff9a62";ellipse(0,0,8,3.6);ctx.fill();
+    ctx.fillStyle="#ffcfa6";ellipse(-2,-1,4,1.6);ctx.fill();ctx.strokeStyle="#ff9a62";ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-13,-3+Math.sin(e.ph*2)*2);ctx.moveTo(-8,0);ctx.lineTo(-13,3-Math.sin(e.ph*2)*2);ctx.stroke();
+    ctx.fillStyle="#222";ctx.beginPath();ctx.arc(5,-1,1,0,6.3);ctx.fill();
+  }else if(e.k==="jelly"){
+    var pulse=1+Math.sin(e.ph*1.6)*.08;
+    ctx.fillStyle="rgba(255,120,200,.8)";ctx.beginPath();ctx.ellipse(0,0,25,22*pulse,0,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.ellipse(-8,-10,7,4,-.5,0,6.3);ctx.fill();
+    ctx.strokeStyle="rgba(255,150,215,.85)";ctx.lineWidth=2.4;ctx.lineCap="round";
+    for(var k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(k*9,0);
+      for(var m=1;m<=4;m++)ctx.lineTo(k*9+Math.sin(e.ph*2+m+k)*4,m*8);ctx.stroke()}
+  }else{
+    ctx.rotate(Math.sin(e.ph)*.25);ctx.fillStyle="rgba(240,248,255,.88)";ctx.strokeStyle="rgba(190,210,230,.9)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-14,-10);ctx.quadraticCurveTo(0,-18,14,-10);ctx.quadraticCurveTo(22,6,12,18);ctx.quadraticCurveTo(0,24,-12,18);ctx.quadraticCurveTo(-22,4,-14,-10);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(-6,-14,5,Math.PI,0);ctx.arc(6,-14,5,Math.PI,0);ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawParts(){
+  parts.forEach(function(p){var a=clamp(p.life/p.max,0,1);
+    if(p.k==="b"){ctx.strokeStyle="rgba(255,255,255,"+(a*.8)+")";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.stroke()}
+    else{ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fill();ctx.globalAlpha=1}});
+}
+function drawHud(){
+  if(!S)return;
+  var low=S.o2<30,w=170;
+  ctx.fillStyle="rgba(5,25,55,.45)";ctx.fillRect(14,SURF+10,w+54,24);
+  ctx.fillStyle="#fff";ctx.font="700 12px system-ui,sans-serif";ctx.textBaseline="middle";ctx.fillText("AIR",22,SURF+22);
+  ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(52,SURF+16,w,12);
+  ctx.fillStyle=low?(Math.floor(clock*6)%2?"#ff6b5a":"#ffb4a8"):"#5be4c0";ctx.fillRect(52,SURF+16,w*clamp(S.o2/100,0,1),12);
+  if(S.hint>0){ctx.globalAlpha=clamp(S.hint,0,1);ctx.fillStyle="#fff";ctx.font="600 15px system-ui,sans-serif";ctx.textAlign="center";
+    ctx.fillText("Surface up here to breathe",W/2,SURF+22);ctx.fillText("Eat the krill. Dodge the jellyfish and plastic.",W/2,H-60);ctx.textAlign="left";ctx.globalAlpha=1}
+  if(S.toast>0){ctx.globalAlpha=clamp(S.toast,0,1);ctx.fillStyle="#fff";ctx.font="800 34px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(S.toastTxt,W/2,H/2-60);ctx.textAlign="left";ctx.globalAlpha=1}
+}
+function render(){
+  ctx.save();
+  if(S&&S.shake>0)ctx.translate(rnd(-5,5),rnd(-5,5));
+  drawBg(clock,mode==="play"?S.speed:90);
+  if(mode==="play"||mode==="over"){
+    ents.forEach(function(e){drawEnt(e)});
+    drawWhale(WX,S.wy,S.ang,S.flap,S.inv>0&&Math.floor(S.t*14)%2===0);
+  }else drawWhale(WX+Math.sin(clock*.7)*30,H/2+Math.sin(clock*1.3)*22,Math.cos(clock*1.3)*.12,clock*5,false);
+  drawParts();drawHud();
+  ctx.restore();
+}
+function loop(ts){
+  raf=requestAnimationFrame(loop);
+  var dt=Math.min(.05,(ts-last)/1000||0);last=ts;clock+=dt;
+  if(mode==="play")update(dt);
+  else{for(var q=parts.length-1;q>=0;q--){var p=parts[q];p.life-=dt;if(p.life<=0)parts.splice(q,1);else{p.x+=p.vx*dt;p.y+=p.vy*dt}}}
+  render();
+}
+
+/* ---------- open, close, controls ---------- */
+function start(){
+  newRun();mode="play";$("gPanel").hidden=true;$("gPlay").textContent="Dive in";cv.focus&&0;
+}
+function openGame(){
+  lastFocus=document.activeElement;box.hidden=false;document.body.style.overflow="hidden";
+  mode="idle";S=null;ents=[];parts=[];setHud();
+  $("gHead").textContent="Whale Dive";$("gPlay").textContent="Dive in";
+  $("gText").textContent="Eat krill, dodge jellyfish and plastic bags, and surface to breathe before you run out of air.";
+  $("gPanel").hidden=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  $("gPlay").focus();
+}
+function closeGame(){
+  box.hidden=true;document.body.style.overflow="";cancelAnimationFrame(raf);raf=0;mode="idle";keys={};
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+logo.addEventListener("click",openGame);
+$("gClose").addEventListener("click",closeGame);
+$("gPlay").addEventListener("click",start);
+box.addEventListener("pointerdown",function(e){if(e.target===box)closeGame()});
+function setPointer(e){var r=cv.getBoundingClientRect();pointerY=(e.clientY-r.top)/r.height*H}
+cv.addEventListener("pointermove",setPointer);
+cv.addEventListener("pointerdown",function(e){setPointer(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener("keydown",function(e){
+  if(box.hidden)return;
+  if(e.key==="Escape"){e.preventDefault();closeGame();return}
+  if(e.key==="Tab"){var f=[$("gClose")];if(!$("gPanel").hidden)f.push($("gPlay"));
+    var idx=f.indexOf(document.activeElement);e.preventDefault();f[(idx+(e.shiftKey?-1:1)+f.length)%f.length].focus();return}
+  if(["ArrowUp","ArrowDown"," "].indexOf(e.key)>-1)e.preventDefault();
+  keys[e.key]=true;
+});
+document.addEventListener("keyup",function(e){delete keys[e.key]});
+setHud();
+})();
 
 /* theme */
 var TK="nhg-theme";
