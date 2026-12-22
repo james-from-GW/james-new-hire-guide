@@ -256,6 +256,15 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .tile b{display:block;font-size:14.5px}
 .tile small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 .tile b:after{content:" ↗";color:var(--muted);font-weight:400}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.sec{font-size:17px;margin:0 0 10px}
+.lead2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.who{border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
+.who h3{margin:0;font-size:15.5px}.who p{margin:4px 0 8px;font-size:13px;color:var(--muted)}
+.who ul{list-style:none;margin:0;padding:0}
+.who li{display:grid;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.who li span{color:var(--ink)}.who li small{color:var(--muted);font-size:13px}
+@media (max-width:700px){.lead2{grid-template-columns:1fr}#v-find [id^="f-"]{scroll-margin-top:110px}}
 .sgroup{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 4px}
 .sgroup h3{margin:0;font-size:15.5px}
 .sgroup>p{margin:2px 0 8px;font-size:13px;color:var(--muted)}
@@ -407,24 +416,38 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <h1>Where to find things</h1>
       <p>James gathered these in his first weeks at GiveWell. Some may be out of date or not match HR's current guidance, so treat HR and the linked documents as the final word. They are here because they were useful. This page covers US-based staff only. Links open only for signed-in GiveWell staff.</p>
     </div>
-    <section class="card">
-      <h2>Regular meetings to know about <span class="count" id="c-meet"></span></h2>
+    <p class="jump" id="jump"></p>
+    <h2 class="sec" id="f-quick">Most used</h2>
+    <div class="tiles" id="tiles"></div>
+    <section class="card" id="f-who">
+      <h2>Who's who in leadership</h2>
+      <p class="sub">Two acronyms you'll hear all the time. In annual planning, ELT sets goals for all of GiveWell first, then RLT turns those into research goals, and those feed into each pod's goals.</p>
+      <div class="lead2" id="who"></div>
+      <h3 class="hub-h3">Looking someone else up</h3>
+      <div class="rows" id="people"></div>
+      <p class="note">As of December 2026. The Live Org Chart is the most current.</p>
+    </section>
+    <section class="card" id="f-help">
+      <h2>Where to ask for help</h2>
+      <div class="rows" id="help"></div>
+    </section>
+    <section class="card" id="f-meet">
+      <h2>Regular meetings</h2>
       <div class="rows" id="meetings"></div>
       <p class="note">Times from the calendar in December 2026. Check the invite for this week's date and link.</p>
     </section>
-    <div class="tiles" id="tiles"></div>
-    <section class="card">
-      <h2>Start here <span class="count" id="c-start"></span></h2>
-      <div class="rows" id="start"></div>
-    </section>
-    <section class="card">
-      <h2>Key policies <span class="count" id="c-pol"></span></h2>
-      <div class="rows" id="policies"></div>
-    </section>
-    <section class="card">
-      <h2>Which site for what <span class="count" id="c-sites"></span></h2>
+    <section class="card" id="f-sites">
+      <h2>Which site for what</h2>
       <p class="note" style="margin:0 0 6px"><b>The three that are easy to mix up:</b> Paylocity pays you. Employee Navigator is where you choose benefits. Navia is where you spend HSA, FSA and commuter money.</p>
       <div id="sites"></div>
+    </section>
+    <section class="card" id="f-pol">
+      <h2>Key policies</h2>
+      <div id="policies"></div>
+    </section>
+    <section class="card" id="f-ref">
+      <h2>Background and reference</h2>
+      <div class="rows" id="refs"></div>
     </section>
   </div>
 
@@ -470,7 +493,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
       <h1>Malaria Hub walkthrough</h1>
       <p>The Malaria Team Hub is the malaria team's private site: the latest shared picture of the team's plans, meetings, people and documents. Start there when you're wondering "when is that due?", "who owns this?" or "where is that doc?"</p>
       <p><a class="hub-open" id="hubOpen" target="_blank" rel="noopener">Open the Malaria Hub</a></p>
-      <p class="note">Can't open it? You need to be signed in to GitHub with an account that's in GiveWell's GitHub organization. If you don't have one yet, file an <a id="hubTicket" target="_blank" rel="noopener">Operations ticket</a> or ask James.</p>
+      <p class="note">Can't open it? You need to be signed in to GitHub with an account that's in GiveWell's GitHub organization. Once your GitHub is set up, you have access. If it isn't set up yet, file an <a id="hubTicket" target="_blank" rel="noopener">Operations ticket</a>.</p>
       <p class="note">The first time you visit, the hub asks which describes you. Pick <b>Malaria Team</b> to see everything below. <b>Not on the Malaria Team</b> takes you to a one-page overview instead, and you can switch at the bottom of any page.</p>
     </div>
     <section class="card">
@@ -629,34 +652,62 @@ var TILES=[
 ];
 /* rows: k = label (plain or [text,url]), v = array of strings and [text,url] links */
 var MEET=[
- {k:"All Staff Meeting",v:["Monthly, on a Tuesday, 10:00-11:00 AM PT / 1:00-2:00 PM ET (next: Tue Dec 15). The whole organization, on Zoom."]},
+ {k:"All Staff Meeting",v:["Monthly, usually on a Tuesday, 10:00-11:00 AM PT / 1:00-2:00 PM ET (next: Mon Jan 25). The whole organization, on Zoom."]},
  {k:"Research team meeting",v:["Every other Thursday, 9:05-10:00 AM PT / 12:05-1:00 PM ET. Run by Hannah Bell; the ",["agenda doc",L.rtm]," is linked in the invite."]},
  {k:"Elie's office hours (optional)",v:["Every other Monday, 9:00-9:30 AM PT / 12:00-12:30 PM ET. Drop questions or topics in the #ask-elie Slack channel any time beforehand."]},
  {k:"New hire intro with Elie",v:["A one-off 25-minute intro in your first weeks, scheduled for you with other recent hires. Read the ",["Guide to working with Elie",L.elieguide]," before it."]}
 ];
-var START=[
- {k:"The front door for policies, people and processes",v:[["GiveWell Handbook",L.handbook]," (owned by People Ops)"]},
- {k:"The intranet",v:["GiveWiki, for example its ",["benefits pages",L.wikiBen]," and ",["performance reviews page",L.wikiPerf]]},
- {k:"Anything from IT, HR, Finance, Office, Events or Website",v:[["Operations ticket form",L.ticket],". Pick \"Other\" if unsure and it gets routed"]},
- {k:"A quick HR question",v:["#hr-help in Slack, or the HR inbox"]},
- {k:"A tech question for the hive mind",v:["#apps-discussion in Slack"]},
- {k:"The malaria team's plans, meetings and documents",v:[["Malaria Team Hub",L.hub]," (sign in with your GiveWell GitHub account). See the ",["walkthrough","#hub"]]},
- {k:"Who to ask about a topic",v:[["Domain Expertise Guide",L.domain]]},
- {k:"Someone's contact details",v:[["Staff directory",L.dir]]},
- {k:"The org chart",v:[["GiveWell Live Org Chart",L.org]," (the Claude version, and the most current). Lattice has an older one"]},
- {k:"What an acronym or emoji means",v:[["Acronym Dictionary",L.acr]," and ",["Emoji Dictionary",L.emoji]]},
- {k:"This year's goals",v:[["2026 GiveWell Goals",L.goals]]}
+/* n = name, t = title, d = what they lead */
+var WHO=[
+ {a:"ELT",f:"Executive Leadership Team",s:"Leads all of GiveWell",m:[
+  ["Elie Hassenfeld","Chief Executive Officer"],
+  ["Teryn Mattox","Chief Research & Program Officer","Research. Also on RLT"],
+  ["Sai Jahann","Chief Operating Officer","Operations, including Finance, People and Tech"],
+  ["Lisa McCandless","Vice President, Philanthropy","Fundraising and donors"],
+  ["Anna Weldon","Chief of Staff","Also leads Communications for now"]]},
+ {a:"RLT",f:"Research Leadership Team",s:"Leads the research team",m:[
+  ["Teryn Mattox","Chief Research & Program Officer","Leads RLT. Also on ELT"],
+  ["Julie Faller","Vice President, Malaria","Malaria and Commons"],
+  ["Alex Cohen","Program Director, Research","Cross-Cutting"],
+  ["Hannah Bell","Manager, Research Operations","Research Ops"]]}
+];
+var PEOPLE=[
+ {k:["GiveWell Live Org Chart",L.org],v:["Who reports to whom. Its Leadership filters show ELT and RLT. Lattice has an older chart, so use this one"]},
+ {k:["Staff directory",L.dir],v:["Contact details"]},
+ {k:["Domain Expertise Guide",L.domain],v:["Who to ask about a topic"]}
+];
+var HELP=[
+ {k:["Operations ticket",L.ticket],v:["Anything you need done by IT, HR, Finance, Office, Events or Website, including GitHub access. Pick \"Other\" if unsure and it gets routed"]},
+ {k:"#hr-help in Slack",v:["A quick HR question. The HR inbox works too"]},
+ {k:"#apps-discussion in Slack",v:["A quick tech or app question"]},
+ {k:"#ask-elie in Slack",v:["Questions for Elie, including for office hours"]}
+];
+var REFS=[
+ {k:["GiveWell Handbook",L.handbook],v:["The front door for policies, people and processes (owned by People Ops)"]},
+ {k:"GiveWiki",v:["The intranet, for example its ",["benefits pages",L.wikiBen]," and ",["performance reviews page",L.wikiPerf]]},
+ {k:["2026 GiveWell Goals",L.goals],v:["This year's goals"]},
+ {k:["Acronym Dictionary",L.acr],v:["What an acronym means"]},
+ {k:["Emoji Dictionary",L.emoji],v:["What a Slack emoji means"]},
+ {k:["Malaria Team Hub",L.hub],v:["The malaria team's plans, meetings and documents. See the ",["walkthrough","#hub"]]}
+];
+var POL_GROUPS=[
+ ["off","\ud83c\udfd6\ufe0f Time off and leave"],
+ ["money","\ud83d\udcb3 Money and travel"],
+ ["tech","\ud83d\udcbb Tech and AI"],
+ ["pay","\ud83d\udcc8 Pay and levels"]
 ];
 var POL=[
- {k:["Employee Expense Policy",L.expense],v:["Travel, meals, late rides home, stipends, workstation budget, how to use Bill"]},
- {k:["Time Off Policy",L.timeoff],v:["Vacation, sick time, holidays, summer break, leaves, how to record time off"]},
- {k:["Guide to Leaves of Absence",L.leaves],v:["Parental and other leave, step by step"]},
- {k:["Finance Onboarding: Bill",L.bill],v:["Getting set up on your company card and reimbursements"]},
- {k:["Workstation guidelines",L.desk],v:["What you can order for your desk"]},
- {k:["Tech Intro",L.tech],v:["Accounts and devices. See also the ",["Computer Use Policy",L.computer]]},
- {k:["Virtual Meeting AI Policy",L.aimeet],v:["Recording meetings and using AI tools. See also the ",["AI Playbook",L.aiplay]]},
- {k:["Guidance for International Travel",L.travel],v:["Research-specific travel guidance"]},
- {k:["Compensation and Career Advancement",L.comp],v:["How pay and levels work"]}
+ {g:"off",k:["Time Off Policy",L.timeoff],v:["Vacation, sick time, holidays, summer break, and how to record time off"]},
+ {g:"off",k:["Guide to Leaves of Absence",L.leaves],v:["Parental and other leave, step by step"]},
+ {g:"money",k:["Employee Expense Policy",L.expense],v:["Travel, meals, late rides home, stipends, workstation budget"]},
+ {g:"money",k:["Finance Onboarding: Bill",L.bill],v:["Setting up your company card and reimbursements"]},
+ {g:"money",k:["Workstation guidelines",L.desk],v:["What you can order for your desk"]},
+ {g:"money",k:["Guidance for International Travel",L.travel],v:["Research-specific travel guidance"]},
+ {g:"tech",k:["Tech Intro",L.tech],v:["Accounts and devices"]},
+ {g:"tech",k:["Computer Use Policy",L.computer],v:["What's fine on your work laptop"]},
+ {g:"tech",k:["AI Playbook",L.aiplay],v:["Which AI tools to use, and how"]},
+ {g:"tech",k:["Virtual Meeting AI Policy",L.aimeet],v:["Recording meetings and AI notetakers"]},
+ {g:"pay",k:["Compensation and Career Advancement",L.comp],v:["How pay and levels work"]}
 ];
 /* g = group. Groups show in SITE_GROUPS order: [id, heading, what it covers] */
 var SITE_GROUPS=[
@@ -664,8 +715,7 @@ var SITE_GROUPS=[
  ["spend","\ud83d\udcb3 Expenses","Spending GiveWell money, or getting reimbursed"],
  ["ben","\ud83e\ude7a Health, retirement and other benefits","Choosing your benefits, then using them"],
  ["work","\ud83d\uddc2\ufe0f Tasks and files","Tracking work and finding forms"],
- ["it","\ud83d\udd11 Passwords, IT help and training","Getting into things, and getting unstuck"],
- ["ppl","\ud83d\udc65 Looking people up","Who does what, and who reports to whom"]
+ ["it","\ud83d\udd11 Passwords, IT help and training","Getting into things, and getting unstuck"]
 ];
 var SITES=[
  {g:"pay",k:["Paylocity",L.paylocity],w:"us",v:["Pay stubs, W-2s and payroll. Also where you ",["record PTO and sick time",L.pto]," (rules in the ",["Time Off Policy",L.timeoff],") and acknowledge the Handbook"]},
@@ -680,9 +730,7 @@ var SITES=[
  {g:"work",k:"Box",w:"all",v:["Benefit guides, forms and NDA templates"]},
  {g:"it",k:["LastPass",L.lastpass],w:"all",v:["Storing every work password except two: your laptop password and your LastPass master password. Needs two-step login with an authenticator app on your phone"]},
  {g:"it",k:"Ignition",w:"all",v:["GiveWell's outside IT partner. You don't log in: file a ",["tech ticket",L.ticket]," and they may answer by email"]},
- {g:"it",k:"Ethena",w:"all",v:["Required compliance training in week one"]},
- {g:"ppl",k:["GiveWell Live Org Chart",L.org],w:"all",v:["The current org chart. Use this one first"]},
- {g:"ppl",k:["Lattice",L.lattice],w:"all",v:["Has an older org chart"]}
+ {g:"it",k:"Ethena",w:"all",v:["Required compliance training in week one"]}
 ];
 var STATS=[
  {big:"~6th + 25th",t:"Pay dates",s:"Twice a month. Roughly: dates can shift around weekends"},
@@ -714,7 +762,7 @@ var HUBS=[
  ["Press \"Copy Claude prompt\".",["It copies a ready-made set of instructions. Press \"See it\" if you want to read them first."]],
  ["Paste it into a new Claude chat and send it.",["Claude saves the instructions so they apply to every future chat, and tells you where it saved them."]],
  ["Sign in to GitHub if Claude asks.",["Claude reads the hub through your GitHub account. In Claude Code, it will walk you through a command called gh auth login."]],
- ["Check that it worked.",["Claude finishes by telling you the date and first point of the latest leadership update. Compare that with the ",["Updates page",L.hub+"updates.html"],". If they match, you're linked. If Claude can't reach the hub, it tells you what's missing. If it says \"not found\", your GitHub account may not have access yet: ask James."]],
+ ["Check that it worked.",["Claude finishes by telling you the date and first point of the latest leadership update. Compare that with the ",["Updates page",L.hub+"updates.html"],". If they match, you're linked. If Claude can't reach the hub, it tells you what's missing. If it says \"not found\", your GitHub probably isn't set up yet: file an ",["Operations ticket",L.ticket],"."]],
  ["Tell Claude your full name when it asks.",["The hub uses short names, and some people on the team share a first name. Once Claude knows which one is you, \"what's due from me?\" works."]]
 ];
 var HUBW=[
@@ -796,14 +844,17 @@ TOPICS.forEach(function(t,i){
 });
 
 ["tiles","homeTiles"].forEach(function(h){TILES.forEach(function(t){$(h).append(el("a",{class:"tile",href:t.u,target:"_blank",rel:"noopener"},el("span",{class:"em","aria-hidden":"true",text:t.e}),el("b",{text:t.t}),el("small",{text:t.s})))})});
-MEET.forEach(function(r){$("meetings").append(rowEl(r))});$("c-meet").textContent=MEET.length;
-START.forEach(function(r){$("start").append(rowEl(r))});$("c-start").textContent=START.length;
-POL.forEach(function(r){$("policies").append(rowEl(r))});$("c-pol").textContent=POL.length;
-SITE_GROUPS.forEach(function(g){
-  var list=SITES.filter(function(r){return r.g===g[0]});
-  $("sites").append(el("div",{class:"sgroup"},el("h3",{text:g[1]}),el("p",{text:g[2]}),el("div",{class:"rows"},list.map(function(r){return rowEl(r)}))));
+[[MEET,"meetings"],[PEOPLE,"people"],[HELP,"help"],[REFS,"refs"]].forEach(function(g){g[0].forEach(function(r){$(g[1]).append(rowEl(r))})});
+function grouped(host,groups,rows){groups.forEach(function(g){
+  var list=rows.filter(function(r){return r.g===g[0]});
+  $(host).append(el("div",{class:"sgroup"},el("h3",{text:g[1]}),g[2]?el("p",{text:g[2]}):null,el("div",{class:"rows"},list.map(function(r){return rowEl(r)}))));
+})}
+grouped("policies",POL_GROUPS,POL);grouped("sites",SITE_GROUPS,SITES);
+function whoCard(w){return el("div",{class:"who"},el("h3",null,el("span",{class:"badge us",text:w.a})," "+w.f),el("p",{text:w.s}),el("ul",null,w.m.map(function(m){return el("li",null,el("b",{text:m[0]}),el("span",{text:m[1]}),m[2]?el("small",{text:m[2]}):null)})))}
+WHO.forEach(function(w){$("who").append(whoCard(w))});
+[["f-quick","Most used"],["f-who","Who's who"],["f-help","Ask for help"],["f-meet","Meetings"],["f-sites","Which site for what"],["f-pol","Policies"],["f-ref","Reference"]].forEach(function(x){
+  var b=el("button",{type:"button",class:"chip",text:x[1]});b.addEventListener("click",function(){$(x[0]).scrollIntoView()});$("jump").append(b);
 });
-$("c-sites").textContent=SITES.length;
 
 STATS.forEach(function(s){$("stats").append(el("div",{class:"stat"},el("div",{class:"big",text:s.big}),el("b",{text:s.t}),el("small",{text:s.s})))});
 HOL.forEach(function(h){$("hol").append(el("span",{text:h}))});
@@ -869,8 +920,9 @@ window.addEventListener("hashchange",route);route();
 /* search across everything */
 var INDEX=[];
 NORMS.forEach(function(o){INDEX.push({kind:"Norm "+o.n,text:o.t+" "+o.w+" "+(o.ex||[]).map(function(x){return x[1]}).join(" "),make:function(){return normItem(o)}})});
-function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")+(r.g?" "+SITE_GROUPS.filter(function(g){return g[0]===r.g})[0].slice(1).join(" "):"")}
-[[MEET,"Regular meeting"],[START,"Start here"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"],[HUBP,"Malaria Hub"],[HUBW,"Malaria Hub"],[HUBK,"Malaria Hub"]].forEach(function(g){
+function flat(r){return (Array.isArray(r.k)?r.k[0]:r.k)+" "+r.v.map(function(p){return Array.isArray(p)?p[0]:p}).join("")+(r.g?" "+SITE_GROUPS.concat(POL_GROUPS).filter(function(g){return g[0]===r.g})[0].slice(1).join(" "):"")}
+WHO.forEach(function(w){INDEX.push({kind:"Who's who",text:w.a+" "+w.f+" leadership who is on "+w.m.map(function(m){return m.join(" ")}).join(" "),make:function(){return whoCard(w)}})});
+[[MEET,"Regular meeting"],[PEOPLE,"People"],[HELP,"Ask for help"],[REFS,"Reference"],[POL,"Policy"],[SITES,"Site"],[KNOW,"Good to know"],[HUBP,"Malaria Hub"],[HUBW,"Malaria Hub"],[HUBK,"Malaria Hub"]].forEach(function(g){
   g[0].forEach(function(r){INDEX.push({kind:g[1],text:flat(r),make:function(){return rowEl(r)}})});
 });
 INDEX.push({kind:"Malaria Hub",text:"Link the Malaria Hub to your Claude connect set up prompt github "+HUBS.map(function(x){return x[0]}).join(" "),make:function(){var a=el("a",{href:"#hub",text:"Link the Malaria Hub to your Claude"});a.addEventListener("click",function(e){e.preventDefault();$("q").value="";history.replaceState(null,"","#hub");show("hub");$("hub-claude").scrollIntoView()});return el("div",{class:"row"},el("div",{class:"k"},a),el("div",{class:"v",text:"Six steps, on the Malaria Hub walkthrough page"}))}});
