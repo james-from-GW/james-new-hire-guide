@@ -258,13 +258,13 @@ footer:before{content:"";display:block;height:30px;margin-bottom:14px;background
 .tile b:after{content:" ↗";color:var(--muted);font-weight:400}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .sec{font-size:17px;margin:0 0 10px}
-.lead2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.lead2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
 .who{border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
 .who h3{margin:0;font-size:15.5px}.who p{margin:4px 0 8px;font-size:13px;color:var(--muted)}
 .who ul{list-style:none;margin:0;padding:0}
 .who li{display:grid;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .who li span{color:var(--ink)}.who li small{color:var(--muted);font-size:13px}
-@media (max-width:700px){.lead2{grid-template-columns:1fr}#v-find [id^="f-"]{scroll-margin-top:110px}}
+@media (max-width:860px){.lead2{grid-template-columns:1fr}#v-find [id^="f-"]{scroll-margin-top:110px}}
 .sgroup{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 4px}
 .sgroup h3{margin:0;font-size:15.5px}
 .sgroup>p{margin:2px 0 8px;font-size:13px;color:var(--muted)}
@@ -421,7 +421,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
     <div class="tiles" id="tiles"></div>
     <section class="card" id="f-who">
       <h2>Who's who in leadership</h2>
-      <p class="sub">Two acronyms you'll hear all the time. In annual planning, ELT sets goals for all of GiveWell first, then RLT turns those into research goals, and those feed into each pod's goals.</p>
+      <p class="sub">Three acronyms you'll hear a lot, the last one mostly on the malaria team. In annual planning, ELT sets goals for all of GiveWell first, then RLT turns those into research goals, and those feed into each pod's goals.</p>
       <div class="lead2" id="who"></div>
       <h3 class="hub-h3">Looking someone else up</h3>
       <div class="rows" id="people"></div>
@@ -669,7 +669,13 @@ var WHO=[
   ["Teryn Mattox","Chief Research & Program Officer","Leads RLT. Also on ELT"],
   ["Julie Faller","Vice President, Malaria","Malaria and Commons"],
   ["Alex Cohen","Program Director, Research","Cross-Cutting"],
-  ["Hannah Bell","Manager, Research Operations","Research Ops"]]}
+  ["Hannah Bell","Manager, Research Operations","Research Ops"]]},
+ {a:"MMLT",f:"Mega Malaria Leadership Team",s:"Leads the malaria team",m:[
+  ["Julie Faller","Vice President, Malaria","Leads MMLT. Also on RLT"],
+  ["Marinella Capriati","Program Director, Malaria","Leads the Programs team"],
+  ["John Macke","Senior Researcher","Leads the Technical team"],
+  ["Kate Kolaczinski","Principal Malaria Advisor","Advises both teams"],
+  ["James Bedford","Chief of Staff, Malaria","That's me"]]}
 ];
 var PEOPLE=[
  {k:["GiveWell Live Org Chart",L.org],v:["Who reports to whom. Its Leadership filters show ELT and RLT. Lattice has an older chart, so use this one"]},
