@@ -125,7 +125,7 @@ Three acronyms you'll hear a lot, the last one mostly on the malaria team. In an
 **RLT, Research Leadership Team** (Leads the research team)
 
 - Teryn Mattox, Chief Research & Program Officer. Leads RLT. Also on ELT
-- Julie Faller, Vice President, Malaria. Malaria and Commons
+- Julie Faller, Vice President, Malaria. Malaria
 - Alex Cohen, Program Director, Research. Cross-Cutting
 - Hannah Bell, Manager, Research Operations. Research Ops
 
